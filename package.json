@@ -1,0 +1,9 @@
+{
+  "name": "sjobod-nettside",
+  "private": true,
+  "type": "module",
+  "description": "Nettside for Hagerstrand og Kvalheim Sjøbod med betaling av ekstrautstyr via Stripe",
+  "dependencies": {
+    "stripe": "^17.0.0"
+  }
+}

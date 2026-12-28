@@ -1,0 +1,12 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Midlertidig: forsiden sender videre til bestillingssiden til resten av nettsiden er lagt inn.
+[[redirects]]
+  from = "/"
+  to = "/bestill/"
+  status = 302

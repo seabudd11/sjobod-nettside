@@ -1,0 +1,52 @@
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: #F2F3F1; color: #15191B; font-family: Inter, system-ui, sans-serif; }
+a { color: #1F3B40; }
+input, textarea, button { font: inherit; }
+.wrap { max-width: 680px; margin: 0 auto; padding: 0 16px; }
+.top { background: #15191B; color: #F2F3F1; padding: 14px 0; }
+.row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.back { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: #F2F3F1; text-decoration: none; font-family: Jost, sans-serif; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; }
+.langs { display: flex; gap: 4px; }
+.langs button { min-width: 44px; min-height: 40px; padding: 0 10px; cursor: pointer; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; border: 1px solid #F2F3F1; background: transparent; color: #F2F3F1; }
+.langs button[aria-pressed="true"] { background: #F2F3F1; color: #15191B; }
+.main { padding-top: 28px; padding-bottom: 56px; display: flex; flex-direction: column; gap: 20px; }
+.intro { display: flex; flex-direction: column; gap: 10px; }
+h1 { margin: 0; font-family: Jost, sans-serif; font-weight: 300; font-size: 38px; line-height: 1.1; }
+.intro p { margin: 0; font-size: 16px; line-height: 1.6; color: #4A5256; }
+.card { background: #FFFFFF; border: 1px solid #D5D8D6; padding: 18px 16px; display: flex; flex-direction: column; gap: 14px; }
+.card.total { border: 2px solid #1F3B40; }
+h2 { margin: 0; font-family: Jost, sans-serif; font-weight: 400; font-size: 21px; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.place { min-height: 64px; padding: 10px 12px; text-align: left; cursor: pointer; border: 1px solid #B8BEBB; background: #FFFFFF; color: #15191B; }
+.place[aria-checked="true"] { border: 2px solid #1F3B40; background: #E7EEEE; }
+.place b { display: block; font-family: Jost, sans-serif; font-weight: 400; font-size: 18px; }
+.place small { display: block; font-size: 13px; opacity: 0.8; }
+.field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #4A5256; }
+.field input, .field textarea { min-height: 48px; padding: 0 12px; border: 1px solid #B8BEBB; background: #FFFFFF; color: #15191B; font-size: 16px; }
+.field textarea { padding: 10px 12px; resize: vertical; }
+.nights { margin: 0; font-size: 14px; color: #1F3B40; font-weight: 500; }
+.item { display: flex; flex-direction: column; gap: 12px; padding: 14px 0; border-bottom: 1px solid #E1E4E2; }
+.item:last-child { border-bottom: 0; }
+.item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.item-head b { font-size: 17px; font-weight: 500; }
+.item-head span { font-size: 14px; color: #4A5256; text-align: right; }
+.steps { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+.step { display: flex; align-items: center; gap: 10px; }
+.step > span:first-child { font-size: 14px; color: #4A5256; min-width: 52px; }
+.step button { width: 44px; height: 44px; border: 1px solid #B8BEBB; background: #FFFFFF; font-size: 20px; cursor: pointer; color: #15191B; }
+.step button:disabled { opacity: 0.35; cursor: default; }
+.step output { min-width: 24px; text-align: center; font-size: 17px; font-weight: 600; }
+.kwh { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #4A5256; }
+.kwh input { width: 120px; min-height: 44px; padding: 0 10px; border: 1px solid #B8BEBB; font-size: 16px; }
+.note { margin: 0; font-size: 13px; line-height: 1.5; color: #5A6266; }
+.line { align-self: flex-end; font-size: 15px; font-weight: 600; color: #1F3B40; }
+.sum-row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #E1E4E2; font-size: 15px; }
+.sum-row span:last-child { white-space: nowrap; }
+.sum-total { display: flex; justify-content: space-between; gap: 12px; padding-top: 12px; font-size: 19px; font-weight: 600; }
+.empty { font-size: 15px; color: #5A6266; margin: 0; }
+.errors { margin: 0; padding: 12px 14px 12px 32px; background: #FBEDEA; border: 1px solid #F0CFC8; color: #6B2418; font-size: 14px; line-height: 1.6; }
+.pay { min-height: 56px; border: 0; background: #1F3B40; color: #FFFFFF; font-family: Jost, sans-serif; font-size: 17px; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
+.pay:disabled { opacity: 0.6; cursor: progress; }
+.secure { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 13px; line-height: 1.5; color: #5A6266; }
+.done { display: flex; flex-direction: column; gap: 14px; }
+.done p { margin: 0; font-size: 16px; line-height: 1.6; color: #4A5256; }

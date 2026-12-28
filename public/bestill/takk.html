@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Danke – Hagerstrand &amp; Kvalheim Sjøbod</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/bestill/bestill.css">
+</head>
+<body>
+<header class="top"><div class="wrap row"><a id="back" class="back" href="/"><span id="backText"></span></a></div></header>
+<main class="wrap main">
+  <section class="card total done" role="status">
+    <h1 id="title"></h1>
+    <p id="text"></p>
+  </section>
+  <section id="depositBox" class="card done" hidden>
+    <h2 id="depTitle"></h2>
+    <p id="depText"></p>
+    <button id="depPay" class="pay" type="button"></button>
+    <p id="depErr" class="errors" role="alert" hidden></p>
+  </section>
+</main>
+<script>
+(function () {
+  var T = {
+    no: { back: 'Til forsiden', title: 'Takk for bestillingen!', order: 'Betalingen er mottatt. Kvitteringen kommer på e-post, og vi har fått beskjed om bestillingen. Vi gleder oss til å ha deg på besøk!', deposit: 'Depositumet er betalt. Det betales tilbake når båten er levert i orden. Kvitteringen kommer på e-post.', depTitle: 'Neste steg: depositum for båt', depText: 'Du valgte å betale depositumet på 500 € nå. Det betales tilbake når båten er levert i orden. Du kan også la det være og ordne det ved overlevering.', depPay: 'Betal depositum (500 €)', paying: 'Et øyeblikk …', err: 'Noe gikk galt. Prøv igjen, eller ordne depositumet ved overlevering.' },
+    de: { back: 'Zur Startseite', title: 'Vielen Dank für Ihre Bestellung!', order: 'Die Zahlung ist eingegangen. Die Quittung kommt per E-Mail, und wir wurden über Ihre Bestellung informiert. Wir freuen uns auf Ihren Besuch!', deposit: 'Die Kaution ist bezahlt. Sie wird erstattet, wenn das Boot in Ordnung zurückgegeben wurde. Die Quittung kommt per E-Mail.', depTitle: 'Nächster Schritt: Bootskaution', depText: 'Sie haben gewählt, die Kaution von 500 € jetzt zu bezahlen. Sie wird erstattet, wenn das Boot in Ordnung zurückgegeben wurde. Sie können sie auch bei der Übergabe regeln.', depPay: 'Kaution bezahlen (500 €)', paying: 'Einen Moment …', err: 'Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut oder regeln Sie die Kaution bei der Übergabe.' },
+    en: { back: 'To the home page', title: 'Thank you for your order!', order: 'Your payment has been received. The receipt is on its way by email, and we have been notified of your order. We look forward to welcoming you!', deposit: 'The deposit has been paid. It is refunded once the boat has been returned in good order. The receipt is on its way by email.', depTitle: 'Next step: boat deposit', depText: 'You chose to pay the 500 € deposit now. It is refunded once the boat has been returned in good order. You can also leave it and arrange it at handover.', depPay: 'Pay deposit (500 €)', paying: 'One moment …', err: 'Something went wrong. Please try again, or arrange the deposit at handover.' }
+  };
+  var p = new URLSearchParams(location.search);
+  var lang = T[p.get('lang')] ? p.get('lang') : 'de';
+  var t = T[lang];
+  var $ = function (id) { return document.getElementById(id); };
+  document.documentElement.lang = lang === 'no' ? 'nb' : lang;
+  $('backText').textContent = t.back;
+  $('title').textContent = t.title;
+  $('text').textContent = p.get('type') === 'depositum' ? t.deposit : t.order;
+
+  var saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem('bv-order') || 'null'); } catch (e) {}
+  if (p.get('depositum') === '1' && saved) {
+    $('depositBox').hidden = false;
+    $('depTitle').textContent = t.depTitle;
+    $('depText').textContent = t.depText;
+    var btn = $('depPay');
+    btn.textContent = t.depPay;
+    btn.addEventListener('click', function () {
+      btn.disabled = true; btn.textContent = t.paying;
+      saved.kind = 'deposit';
+      fetch('/api/checkout', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(saved) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.url) throw new Error(); return j; }); })
+        .then(function (j) { try { sessionStorage.removeItem('bv-order'); } catch (e) {} location.href = j.url; })
+        .catch(function () { btn.disabled = false; btn.textContent = t.depPay; $('depErr').textContent = t.err; $('depErr').hidden = false; });
+    });
+  } else {
+    try { sessionStorage.removeItem('bv-order'); } catch (e) {}
+  }
+})();
+</script>
+</body>
+</html>
