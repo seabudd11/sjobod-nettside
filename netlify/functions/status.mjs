@@ -13,6 +13,9 @@ export default async () => {
       : key.startsWith('rk_') ? 'begrenset nøkkel – OK hvis den har tilgang til Checkout'
       : 'ukjent format – sjekk at du kopierte den hemmelige nøkkelen';
   }
+  out['E-post'] = process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD
+    ? `OK – sendes fra ${process.env.GMAIL_USER}`
+    : 'ikke satt opp ennå (GMAIL_USER og GMAIL_APP_PASSWORD mangler)';
   return new Response(JSON.stringify(out, null, 2), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 };
 

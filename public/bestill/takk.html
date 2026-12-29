@@ -39,6 +39,11 @@
   $('title').textContent = t.title;
   $('text').textContent = p.get('type') === 'depositum' ? t.deposit : t.order;
 
+  // Be serveren sende e-post med bestillingen (serveren sjekker selv hos Stripe at betalingen er gjennomført)
+  if (p.get('session_id') && p.get('sted')) {
+    fetch('/api/confirm?sted=' + encodeURIComponent(p.get('sted')) + '&session_id=' + encodeURIComponent(p.get('session_id')), { method: 'POST' }).catch(function () {});
+  }
+
   var saved = null;
   try { saved = JSON.parse(sessionStorage.getItem('bv-order') || 'null'); } catch (e) {}
   if (p.get('depositum') === '1' && saved) {

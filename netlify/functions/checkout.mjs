@@ -80,7 +80,7 @@ export default async (req) => {
       }],
       metadata: { ...metadata, type: 'depositum' },
       payment_intent_data: { description: `Depositum båt – ${place.name} – ${name}`, metadata: { ...metadata, type: 'depositum' } },
-      success_url: `${origin}/bestill/takk.html?sted=${placeId}&lang=${lang}&type=depositum`,
+      success_url: `${origin}/bestill/takk.html?sted=${placeId}&lang=${lang}&type=depositum&session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/bestill/?sted=${placeId}&lang=${lang}`
     });
     return json(200, { url: session.url });
