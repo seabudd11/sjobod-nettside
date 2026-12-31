@@ -10,11 +10,12 @@
 <link rel="stylesheet" href="/bestill/bestill.css">
 </head>
 <body>
-<header class="top"><div class="wrap row"><a id="back" class="back" href="/"><span id="backText"></span></a></div></header>
+<header class="top"><div class="wrap row"><a id="back" class="back" href="/"><svg width="20" height="12" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><line x1="22" y1="7" x2="1" y2="7"></line><polyline points="7,1 1,7 7,13"></polyline></svg><span id="backText"></span></a></div></header>
 <main class="wrap main">
   <section class="card total done" role="status">
     <h1 id="title"></h1>
     <p id="text"></p>
+    <a id="home" class="pay" href="/" style="display: flex; align-items: center; justify-content: center; text-decoration: none"></a>
   </section>
   <section id="depositBox" class="card done" hidden>
     <h2 id="depTitle"></h2>
@@ -26,16 +27,21 @@
 <script>
 (function () {
   var T = {
-    no: { back: 'Til forsiden', title: 'Takk for bestillingen!', order: 'Betalingen er mottatt. Kvitteringen kommer på e-post, og vi har fått beskjed om bestillingen. Vi gleder oss til å ha deg på besøk!', deposit: 'Depositumet er betalt. Det betales tilbake når båten er levert i orden. Kvitteringen kommer på e-post.', depTitle: 'Neste steg: depositum for båt', depText: 'Du valgte å betale depositumet på 500 € nå. Det betales tilbake når båten er levert i orden. Du kan også la det være og ordne det ved overlevering.', depPay: 'Betal depositum (500 €)', paying: 'Et øyeblikk …', err: 'Noe gikk galt. Prøv igjen, eller ordne depositumet ved overlevering.' },
-    de: { back: 'Zur Startseite', title: 'Vielen Dank für Ihre Bestellung!', order: 'Die Zahlung ist eingegangen. Die Quittung kommt per E-Mail, und wir wurden über Ihre Bestellung informiert. Wir freuen uns auf Ihren Besuch!', deposit: 'Die Kaution ist bezahlt. Sie wird erstattet, wenn das Boot in Ordnung zurückgegeben wurde. Die Quittung kommt per E-Mail.', depTitle: 'Nächster Schritt: Bootskaution', depText: 'Sie haben gewählt, die Kaution von 500 € jetzt zu bezahlen. Sie wird erstattet, wenn das Boot in Ordnung zurückgegeben wurde. Sie können sie auch bei der Übergabe regeln.', depPay: 'Kaution bezahlen (500 €)', paying: 'Einen Moment …', err: 'Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut oder regeln Sie die Kaution bei der Übergabe.' },
-    en: { back: 'To the home page', title: 'Thank you for your order!', order: 'Your payment has been received. The receipt is on its way by email, and we have been notified of your order. We look forward to welcoming you!', deposit: 'The deposit has been paid. It is refunded once the boat has been returned in good order. The receipt is on its way by email.', depTitle: 'Next step: boat deposit', depText: 'You chose to pay the 500 € deposit now. It is refunded once the boat has been returned in good order. You can also leave it and arrange it at handover.', depPay: 'Pay deposit (500 €)', paying: 'One moment …', err: 'Something went wrong. Please try again, or arrange the deposit at handover.' }
+    no: { back: 'Tilbake', home: 'Tilbake til {p}', title: 'Takk for bestillingen!', order: 'Betalingen er mottatt. Kvitteringen kommer på e-post, og vi har fått beskjed om bestillingen. Vi gleder oss til å ha deg på besøk!', deposit: 'Depositumet er betalt. Det betales tilbake når båten er levert i orden. Kvitteringen kommer på e-post.', depTitle: 'Neste steg: depositum for båt', depText: 'Du valgte å betale depositumet på 500 € nå. Det betales tilbake når båten er levert i orden. Du kan også la det være og ordne det ved overlevering.', depPay: 'Betal depositum (500 €)', paying: 'Et øyeblikk …', err: 'Noe gikk galt. Prøv igjen, eller ordne depositumet ved overlevering.' },
+    de: { back: 'Zurück', home: 'Zurück zu {p}', title: 'Vielen Dank für Ihre Bestellung!', order: 'Die Zahlung ist eingegangen. Die Quittung kommt per E-Mail, und wir wurden über Ihre Bestellung informiert. Wir freuen uns auf Ihren Besuch!', deposit: 'Die Kaution ist bezahlt. Sie wird erstattet, wenn das Boot in Ordnung zurückgegeben wurde. Die Quittung kommt per E-Mail.', depTitle: 'Nächster Schritt: Bootskaution', depText: 'Sie haben gewählt, die Kaution von 500 € jetzt zu bezahlen. Sie wird erstattet, wenn das Boot in Ordnung zurückgegeben wurde. Sie können sie auch bei der Übergabe regeln.', depPay: 'Kaution bezahlen (500 €)', paying: 'Einen Moment …', err: 'Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut oder regeln Sie die Kaution bei der Übergabe.' },
+    en: { back: 'Back', home: 'Back to {p}', title: 'Thank you for your order!', order: 'Your payment has been received. The receipt is on its way by email, and we have been notified of your order. We look forward to welcoming you!', deposit: 'The deposit has been paid. It is refunded once the boat has been returned in good order. The receipt is on its way by email.', depTitle: 'Next step: boat deposit', depText: 'You chose to pay the 500 € deposit now. It is refunded once the boat has been returned in good order. You can also leave it and arrange it at handover.', depPay: 'Pay deposit (500 €)', paying: 'One moment …', err: 'Something went wrong. Please try again, or arrange the deposit at handover.' }
   };
   var p = new URLSearchParams(location.search);
   var lang = T[p.get('lang')] ? p.get('lang') : 'de';
   var t = T[lang];
   var $ = function (id) { return document.getElementById(id); };
   document.documentElement.lang = lang === 'no' ? 'nb' : lang;
+  var PL = { hag: ['Hagerstrand', '/'], kvalheim: ['Kvalheim Sjøbod', '/kvalheim/'] };
+  var pl = PL[p.get('sted')] || PL.hag;
   $('backText').textContent = t.back;
+  $('back').href = pl[1];
+  $('home').href = pl[1];
+  $('home').textContent = t.home.replace('{p}', pl[0]);
   $('title').textContent = t.title;
   $('text').textContent = p.get('type') === 'depositum' ? t.deposit : t.order;
 

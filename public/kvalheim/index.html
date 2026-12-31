@@ -45,7 +45,7 @@ html{scroll-behavior:smooth}
         <a href="/bestill/?sted=kvalheim" onClick="{{markPlace}}" style="display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF; text-decoration: none; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">{{t.prOrder}}</a>
         <a href="/kvalheim/gaesteinfo/" style="display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF; text-decoration: none; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">{{t.navGuest}}</a>
         <a href="/kvalheim/bilder/" style="display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF; text-decoration: none; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">{{t.navPhotos}}</a>
-        <a href="#book" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 24px; border: 1px solid #FFFFFF; color: #FFFFFF; text-decoration: none; font-family: Jost, sans-serif; font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase">{{t.book}}</a>
+        <a href="{{mailHref}}" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 24px; border: 1px solid #FFFFFF; color: #FFFFFF; text-decoration: none; font-family: Jost, sans-serif; font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase">{{t.book}}</a>
       </div>
     </header>
     <div style="position: relative; z-index: 2; margin-top: auto; padding: 0 clamp(16px, 4vw, 48px) 56px; display: flex; flex-direction: column; gap: 18px; max-width: 48rem">
@@ -137,7 +137,7 @@ html{scroll-behavior:smooth}
           <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #4A5256; max-width: 36rem">{{t.boatText}}</p>
           <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; padding-top: 18px; border-top: 1px solid #D5D8D6">
             <span style="font-size: 16px">{{t.boatPrice}}</span>
-            <a href="/bestill/?sted=kvalheim" onClick="{{markPlace}}" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; background: #1F3B40; color: #FFFFFF; text-decoration: none; font-family: Jost, sans-serif; font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase">{{t.reserveBoat}}</a>
+            <a href="/bestill/?sted=kvalheim&amp;vare=boat" onClick="{{markPlace}}" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; background: #1F3B40; color: #FFFFFF; text-decoration: none; font-family: Jost, sans-serif; font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase">{{t.reserveBoat}}</a>
           </div>
         </div>
         <div style="flex: 1 1 320px; min-width: 0; max-width: 420px; display: flex; flex-direction: column; gap: 10px">
@@ -175,8 +175,8 @@ html{scroll-behavior:smooth}
         <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #E6ECEC; max-width: 38rem">{{t.airText}}</p>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 16px">
-        <a href="/bestill/?sted=kvalheim" onClick="{{markPlace}}" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; background: #FFFFFF; color: #15191B; text-decoration: none; font-family: Jost, sans-serif; font-size: 15px; letter-spacing: 0.16em; text-transform: uppercase">{{t.rentBoat}}</a>
-        <a href="#top" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; border: 1px solid #FFFFFF; color: #FFFFFF; text-decoration: none; font-family: Jost, sans-serif; font-size: 15px; letter-spacing: 0.16em; text-transform: uppercase">{{t.bookStay}}</a>
+        <a href="/bestill/?sted=kvalheim&amp;vare=boat" onClick="{{markPlace}}" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; background: #FFFFFF; color: #15191B; text-decoration: none; font-family: Jost, sans-serif; font-size: 15px; letter-spacing: 0.16em; text-transform: uppercase">{{t.rentBoat}}</a>
+        <a href="{{mailHref}}" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; border: 1px solid #FFFFFF; color: #FFFFFF; text-decoration: none; font-family: Jost, sans-serif; font-size: 15px; letter-spacing: 0.16em; text-transform: uppercase">{{t.bookStay}}</a>
       </div>
     </div>
   </section>
@@ -285,7 +285,7 @@ class Component extends DCLogic {
   "openGuest": "Åpne gjesteinfo",
   "airEyebrow": "Har du booket via Airbnb?",
   "airTitle": "Lei båt direkte her",
-  "airText": "Overnattingen kan du bestille hos oss eller via Airbnb. Båten leier og betaler du her, med kort, Apple Pay eller Google Pay.",
+  "airText": "Overnattingen bestiller du ved å sende oss en e-post til seabudd11@gmail.com. Båten leier og betaler du her, med kort, Apple Pay eller Google Pay.",
   "rentBoat": "Lei båt",
   "bookStay": "Book overnatting",
   "addrLabel": "Adresse",
@@ -298,6 +298,8 @@ class Component extends DCLogic {
   "terms": "Vilkår for leie",
   "privacy": "Personvern",
   "fAll": "Alle steder",
+  "mailSubj": "Bookingforespørsel Kvalheim Sjøbod",
+  "mailBody": "Hei!\n\nVi ønsker å booke Kvalheim Sjøbod.\n\nAnkomst: \nAvreise: \nAntall personer: \n\nVennlig hilsen\n",
   "prEyebrow": "Priser",
   "prTitle": "Leie og tillegg",
   "pr1": "Leie av båt",
@@ -355,7 +357,7 @@ class Component extends DCLogic {
   "openGuest": "Gästeinfo öffnen",
   "airEyebrow": "Über Airbnb gebucht?",
   "airTitle": "Boot direkt hier mieten",
-  "airText": "Die Unterkunft können Sie bei uns oder über Airbnb buchen. Das Boot mieten und bezahlen Sie hier – mit Karte, Apple Pay oder Google Pay.",
+  "airText": "Die Unterkunft buchen Sie per E-Mail an seabudd11@gmail.com. Das Boot mieten und bezahlen Sie hier – mit Karte, Apple Pay oder Google Pay.",
   "rentBoat": "Boot mieten",
   "bookStay": "Unterkunft buchen",
   "addrLabel": "Adresse",
@@ -368,6 +370,8 @@ class Component extends DCLogic {
   "terms": "Mietbedingungen",
   "privacy": "Datenschutz",
   "fAll": "Alle Orte",
+  "mailSubj": "Buchungsanfrage Kvalheim Sjøbod",
+  "mailBody": "Hallo!\n\nWir möchten Kvalheim Sjøbod buchen.\n\nAnreise: \nAbreise: \nAnzahl Personen: \n\nViele Grüße\n",
   "prEyebrow": "Preise",
   "prTitle": "Mieten & Extras",
   "pr1": "Bootsmiete",
@@ -425,7 +429,7 @@ class Component extends DCLogic {
   "openGuest": "Open guest info",
   "airEyebrow": "Booked via Airbnb?",
   "airTitle": "Rent a boat right here",
-  "airText": "You can book the stay with us or via Airbnb. Rent and pay for the boat here – by card, Apple Pay or Google Pay.",
+  "airText": "Book your stay by emailing us at seabudd11@gmail.com. Rent and pay for the boat here – by card, Apple Pay or Google Pay.",
   "rentBoat": "Rent a boat",
   "bookStay": "Book your stay",
   "addrLabel": "Address",
@@ -438,6 +442,8 @@ class Component extends DCLogic {
   "terms": "Rental terms",
   "privacy": "Privacy",
   "fAll": "All places",
+  "mailSubj": "Booking request Kvalheim Sjøbod",
+  "mailBody": "Hello!\n\nWe would like to book Kvalheim Sjøbod.\n\nArrival: \nDeparture: \nNumber of guests: \n\nKind regards\n",
   "prEyebrow": "Prices",
   "prTitle": "Rentals & extras",
   "pr1": "Boat rental",
@@ -462,7 +468,8 @@ class Component extends DCLogic {
         styleLight: base + 'border: 1px solid #15191B; background: ' + (on ? '#15191B' : 'transparent') + '; color: ' + (on ? '#FFFFFF' : '#15191B')
       };
     });
-    return { t: T[L], langs: langs, markPlace: function () { try { window.localStorage.setItem('bv-sted', 'kvalheim'); } catch (e) {} } };
+    var mailHref = 'mailto:seabudd11@gmail.com?subject=' + encodeURIComponent(T[L].mailSubj) + '&body=' + encodeURIComponent(T[L].mailBody);
+    return { t: T[L], langs: langs, mailHref: mailHref, markPlace: function () { try { window.localStorage.setItem('bv-sted', 'kvalheim'); } catch (e) {} } };
   }
 }
 DCLite.mount(Component, {});

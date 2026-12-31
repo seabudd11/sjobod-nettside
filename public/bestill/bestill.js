@@ -210,5 +210,11 @@
       if (saved.deposit) state.q[place + ':deposit'] = { u: 1 };
     }
   } catch (e) {}
+  // ?vare=boat osv.: velg den tingen på forhånd (1 stk)
+  var vare = params.get('vare');
+  if (vare && B.PLACES[place].items.some(function (it) { return it.id === vare && !it.kwh; })) {
+    var k = place + ':' + vare;
+    if (!state.q[k] || !state.q[k].u) state.q[k] = Object.assign({}, state.q[k], { u: 1 });
+  }
   renderAll();
 })();
