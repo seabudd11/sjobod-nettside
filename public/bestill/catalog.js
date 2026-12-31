@@ -32,7 +32,7 @@ window.BESTILL = {
     hag: { name: 'Hagerstrand', where: 'Garnes', back: '/', items: [
       { id: 'boat', price: 500, unit: 'perDay', perDay: true, max: 1, noteAlways: true, note: { no: 'Ryds 465 R (15 fot) med 10 hk Mercury påhengsmotor. Anbefalt maks 5 personer.', de: 'Ryds 465 R (15 Fuß) mit 10-PS-Mercury-Außenborder. Empfohlen für höchstens 5 Personen.', en: 'Ryds 465 R (15 ft) with a 10 hp Mercury outboard. Recommended for up to 5 people.' } },
       { id: 'kayak', price: 75, unit: 'perKayakDay', perDay: true, max: 2, noteAlways: true, note: { no: 'To kajakker med ror og oppbevaringsrom. Redningsvest følger med.', de: 'Zwei Kajaks mit Steuer und Staufach. Schwimmweste inklusive.', en: 'Two kayaks with rudder and storage hatch. Life jacket included.' } },
-      { id: 'sauna', price: 500, unit: 'perStay', max: 1 },
+      { id: 'sauna', price: 500, unit: 'perStay', max: 1, noteAlways: true, note: { no: 'Vedfyrt badstue ved sjøkanten. Plass til maks 6 personer.', de: 'Holzbefeuerte Sauna am Ufer. Platz für höchstens 6 Personen.', en: 'Wood-fired sauna by the water. Room for up to 6 people.' } },
       { id: 'wood', price: 150, unit: 'perBag', max: 20 },
       { id: 'linen', price: 300, unit: 'perSet', max: 9 },
       { id: 'clean', price: 1500, unit: 'fixed', max: 1 },
