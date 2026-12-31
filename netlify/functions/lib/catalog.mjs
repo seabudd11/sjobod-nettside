@@ -31,7 +31,7 @@ export const PLACES = {
     }
   },
   kvalheim: {
-    name: 'Kvalheim Sjøbod',
+    name: 'Kvalheim Rorbu',
     // Selskapets Stripe-konto
     keyEnv: 'STRIPE_SECRET_KEY_KVALHEIM',
     webhookEnv: 'STRIPE_WEBHOOK_SECRET_KVALHEIM',

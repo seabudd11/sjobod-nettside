@@ -81,7 +81,8 @@
     if (tag === 'helmet') return null;
     if (tag === 'sc-if') {
       var cond = interp(n.getAttribute('value') || '', scope);
-      return cond ? kids(n.childNodes, scope) : null;
+      // Alltid ett «felt» i lista, så elementene etter ikke tegnes på nytt når betingelsen skifter
+      return h(preact.Fragment, null, cond ? kids(n.childNodes, scope) : null);
     }
     if (tag === 'sc-for') {
       var list = interp(n.getAttribute('list') || '', scope) || [];
@@ -91,7 +92,7 @@
         var s = Object.create(scope); s[as] = list[i]; s[as + 'Index'] = i;
         Array.prototype.push.apply(out, kids(n.childNodes, s));
       }
-      return out;
+      return h(preact.Fragment, null, out);
     }
     var content = tag === 'template' ? n.content.childNodes : n.childNodes;
     return h(tag, buildProps(n, scope), kids(content, scope));

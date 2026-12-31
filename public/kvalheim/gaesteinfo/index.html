@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gästeinformation – Kvalheim Sjøbod, Bøvågen</title>
+<title>Gästeinformation – Kvalheim Rorbu, Bøvågen</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
@@ -33,7 +33,7 @@ html{scroll-behavior:smooth}
       <img src="/media/a99f9cd6c4e7817775765cce763767a3.jpg" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%">
       <div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(12,18,20,0.42)"></div>
       <div style="position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px">
-        <span style="font-family: Jost, sans-serif; font-size: 14px; letter-spacing: 0.16em">KVALHEIM SJØBOD</span>
+        <span style="font-family: Jost, sans-serif; font-size: 14px; letter-spacing: 0.16em">KVALHEIM RORBU</span>
         <div role="group" aria-label="Sprache / Språk / Language" style="display: flex; gap: 6px">
           <sc-for list="{{langs}}" as="l" hint-placeholder-count="3">
             <button onClick="{{l.pick}}" aria-pressed="{{l.pressed}}" style="{{l.style}}">{{l.label}}</button>
@@ -41,7 +41,7 @@ html{scroll-behavior:smooth}
         </div>
       </div>
       <div style="position: relative; z-index: 2; margin-top: auto; padding: 0 16px 18px; display: flex; flex-direction: column; gap: 4px">
-        <span style="font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #E3E7E6">Kvalheim Sjøbod · Bøvågen</span>
+        <span style="font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #E3E7E6">Kvalheim Rorbu · Bøvågen</span>
         <h1 style="margin: 0; font-family: Jost, sans-serif; font-weight: 300; font-size: 36px; line-height: 1.1">{{ui.title}}</h1>
       </div>
     </header>
@@ -225,9 +225,9 @@ class Component extends DCLogic {
     var self = this;
     var L = this.state.lang;
     var UI = {
-      de: { order: 'Boot, Bettwäsche & mehr bestellen', title: 'Gästeinformation', emergency: 'Notfall', rescue: 'Redningsselskapet – Hilfe auf See', member: 'Mitgliedsnummer', contacts: 'Ihre Gastgeber', address: 'Adresse', position: 'Position', contents: 'Inhalt', reset: 'Checkliste zurücksetzen', footer: 'Fragen oder Verbesserungsvorschläge? Rufen Sie uns gerne an – wir helfen so gut wir können. Wir wünschen Ihnen einen schönen Aufenthalt!', website: 'Zur Website von Kvalheim Sjøbod', police: 'Polizei', ambulance: 'Notarzt', fire: 'Feuerwehr', sea: 'Seenot (Küstenfunk)', of: 'von' },
-      no: { order: 'Bestill båt, sengetøy m.m.', title: 'Gjesteinformasjon', emergency: 'Nødnumre', rescue: 'Redningsselskapet – assistanse på sjøen', member: 'Medlemsnummer', contacts: 'Vertskap', address: 'Adresse', position: 'Posisjon', contents: 'Innhold', reset: 'Nullstill sjekklisten', footer: 'Spørsmål eller forslag til forbedringer? Ring oss gjerne – vi hjelper så godt vi kan. Vi ønsker dere et fint opphold!', website: 'Til nettsiden for Kvalheim Sjøbod', police: 'Politi', ambulance: 'Ambulanse', fire: 'Brann', sea: 'Nød på sjøen (Kystradio)', of: 'av' },
-      en: { order: 'Order boat, bed linen & more', title: 'Guest information', emergency: 'Emergency', rescue: 'Redningsselskapet – assistance at sea', member: 'Membership number', contacts: 'Your hosts', address: 'Address', position: 'Position', contents: 'Contents', reset: 'Reset checklist', footer: 'Questions or suggestions? Please call us – we are happy to help. We wish you a wonderful stay!', website: 'Go to the Kvalheim Sjøbod website', police: 'Police', ambulance: 'Ambulance', fire: 'Fire', sea: 'Distress at sea (Coastal Radio)', of: 'of' }
+      de: { order: 'Boot, Bettwäsche & mehr bestellen', title: 'Gästeinformation', emergency: 'Notfall', rescue: 'Redningsselskapet – Hilfe auf See', member: 'Mitgliedsnummer', contacts: 'Ihre Gastgeber', address: 'Adresse', position: 'Position', contents: 'Inhalt', reset: 'Checkliste zurücksetzen', footer: 'Fragen oder Verbesserungsvorschläge? Rufen Sie uns gerne an – wir helfen so gut wir können. Wir wünschen Ihnen einen schönen Aufenthalt!', website: 'Zur Website von Kvalheim Rorbu', police: 'Polizei', ambulance: 'Notarzt', fire: 'Feuerwehr', sea: 'Seenot (Küstenfunk)', of: 'von' },
+      no: { order: 'Bestill båt, sengetøy m.m.', title: 'Gjesteinformasjon', emergency: 'Nødnumre', rescue: 'Redningsselskapet – assistanse på sjøen', member: 'Medlemsnummer', contacts: 'Vertskap', address: 'Adresse', position: 'Posisjon', contents: 'Innhold', reset: 'Nullstill sjekklisten', footer: 'Spørsmål eller forslag til forbedringer? Ring oss gjerne – vi hjelper så godt vi kan. Vi ønsker dere et fint opphold!', website: 'Til nettsiden for Kvalheim Rorbu', police: 'Politi', ambulance: 'Ambulanse', fire: 'Brann', sea: 'Nød på sjøen (Kystradio)', of: 'av' },
+      en: { order: 'Order boat, bed linen & more', title: 'Guest information', emergency: 'Emergency', rescue: 'Redningsselskapet – assistance at sea', member: 'Membership number', contacts: 'Your hosts', address: 'Address', position: 'Position', contents: 'Contents', reset: 'Reset checklist', footer: 'Questions or suggestions? Please call us – we are happy to help. We wish you a wonderful stay!', website: 'Go to the Kvalheim Rorbu website', police: 'Police', ambulance: 'Ambulance', fire: 'Fire', sea: 'Distress at sea (Coastal Radio)', of: 'of' }
     };
     var ui = UI[L];
 

@@ -1,4 +1,4 @@
-# Nettside for Hagerstrand og Kvalheim Sjøbod
+# Nettside for Hagerstrand og Kvalheim Rorbu
 
 Gjester som har booket opphold på Airbnb kan bestille og betale for ekstrautstyr og tjenester her:
 båt, kajakk, badstue, ved, sengetøy, utvask, strøm og depositum for båt.
@@ -16,7 +16,7 @@ Endres en pris, må den endres i begge `catalog`-filene.
 
 ## To Stripe-kontoer
 
-- **Kvalheim Sjøbod** → selskapets Stripe-konto
+- **Kvalheim Rorbu** → selskapets Stripe-konto
 - **Hagerstrand** → privat Stripe-konto
 
 Hver konto har sin egen hemmelige nøkkel. Nøklene legges **bare** inn hos Netlify
@@ -39,7 +39,7 @@ De sendes fra en Gmail-konto med et **app-passord** (ikke det vanlige passordet)
 | `GMAIL_USER` | Gmail-adressen e-postene sendes fra |
 | `GMAIL_APP_PASSWORD` | App-passordet (16 tegn) fra Google-kontoen |
 
-Bestillinger går til: Kvalheim Sjøbod → seabudd11@gmail.com · Hagerstrand → espen.vaular@gmail.com og tvaular@gmail.com
+Bestillinger går til: Kvalheim Rorbu → seabudd11@gmail.com · Hagerstrand → espen.vaular@gmail.com og tvaular@gmail.com
 (endres i `netlify/functions/lib/catalog.mjs`). Svar fra gjesten går til utleier for riktig sted.
 
 Sjekk oppsettet på `/api/status`.

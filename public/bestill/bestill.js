@@ -146,7 +146,7 @@
   function renderStatic() {
     var t = B.UI[lang];
     document.documentElement.lang = lang === 'no' ? 'nb' : lang;
-    document.title = t.title + ' – Hagerstrand & Kvalheim Sjøbod';
+    document.title = t.title + ' – Hagerstrand & Kvalheim Rorbu';
     document.querySelectorAll('[data-t]').forEach(function (n) { n.textContent = t[n.getAttribute('data-t')]; });
     $('back').href = B.PLACES[place].back;
 
