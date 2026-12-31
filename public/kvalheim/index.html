@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kvalheim Sjøbod – Bøvågen på Radøy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2F3F1}
+a{color:#15191B}a:hover{color:#1F3B40}
+html{scroll-behavior:smooth}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="dc-tpl"><x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2F3F1}
+a{color:#15191B}a:hover{color:#1F3B40}
+html{scroll-behavior:smooth}
+</style>
+</helmet>
+<div style="position: relative; font-family: Inter, system-ui, sans-serif; color: #15191B; background: #F2F3F1; min-width: 0">
+
+  <!-- HERO -->
+  <section id="top" style="position: relative; min-height: 50rem; background: #1E3A52; color: #FFFFFF; display: flex; flex-direction: column; overflow: hidden">
+    <img src="/media/70cfe913383b00f9a65f59646443396f.jpg" alt="{{t.aHero}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 55%">
+    <div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(12,18,20,0.26)"></div>
+    <header style="position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 24px clamp(16px, 4vw, 48px)">
+      <a href="/" style="display: flex; align-items: center; gap: 12px; min-height: 44px; color: #FFFFFF; text-decoration: none; font-family: Jost, sans-serif; font-size: 15px; letter-spacing: 0.16em; text-transform: uppercase">
+        <svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><line x1="22" y1="7" x2="1" y2="7"></line><polyline points="7,1 1,7 7,13"></polyline></svg>
+        <span>{{t.allPlaces}}</span>
+      </a>
+      <a href="#top" style="font-family: Jost, sans-serif; font-weight: 400; font-size: 22px; letter-spacing: 0.24em; color: #FFFFFF; text-decoration: none">KVALHEIM SJØBOD</a>
+      <div style="display: flex; align-items: center; gap: 20px">
+        <div role="group" aria-label="Sprache / Språk / Language" style="display: flex; gap: 4px">
+          <sc-for list="{{langs}}" as="l" hint-placeholder-count="3">
+            <button onClick="{{l.pick}}" aria-pressed="{{l.pressed}}" style="{{l.styleDark}}">{{l.label}}</button>
+          </sc-for>
+        </div>
+        <a href="/bestill/?sted=kvalheim" onClick="{{markPlace}}" style="display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF; text-decoration: none; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">{{t.prOrder}}</a>
+        <a href="/kvalheim/gaesteinfo/" style="display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF; text-decoration: none; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">{{t.navGuest}}</a>
+        <a href="/kvalheim/bilder/" style="display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF; text-decoration: none; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">{{t.navPhotos}}</a>
+        <a href="#book" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 24px; border: 1px solid #FFFFFF; color: #FFFFFF; text-decoration: none; font-family: Jost, sans-serif; font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase">{{t.book}}</a>
+      </div>
+    </header>
+    <div style="position: relative; z-index: 2; margin-top: auto; padding: 0 clamp(16px, 4vw, 48px) 56px; display: flex; flex-direction: column; gap: 18px; max-width: 48rem">
+      <span style="font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #E3E7E6">{{t.heroEyebrow}}</span>
+      <h1 style="margin: 0; font-family: Jost, sans-serif; font-weight: 300; font-size: clamp(44px, 6vw, 88px); line-height: 1.02; letter-spacing: -0.01em">Kvalheim Sjøbod</h1>
+      <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #E3E7E6; max-width: 34rem">{{t.heroLead}}</p>
+    </div>
+  </section>
+
+  <!-- Intro -->
+  <section style="padding: clamp(72px, 10vw, 140px) clamp(16px, 4vw, 48px)">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px 80px">
+      <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 12px">
+        <span style="font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #5A6266">{{t.welcome}}</span>
+        <span style="font-family: Jost, sans-serif; font-weight: 300; font-size: 22px">Kvalheim Sjøbod</span>
+      </div>
+      <div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+        <p style="margin: 0; font-family: Jost, sans-serif; font-weight: 300; font-size: clamp(28px, 3vw, 40px); line-height: 1.3">{{t.introBig}}</p>
+        <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #4A5256; max-width: 40rem">{{t.introText}}</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px 40px; padding-top: 12px; border-top: 1px solid #D5D8D6; font-size: 15px; color: #4A5256">
+          <span>{{t.f1}}</span>
+          <span>{{t.f2}}</span>
+          <span>{{t.f3}}</span>
+          <span>{{t.f4}}</span>
+          <span>{{t.f5}}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Priser -->
+  <section id="priser" style="padding: 0 clamp(16px, 4vw, 48px) clamp(72px, 10vw, 140px)">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px 80px">
+      <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 12px">
+        <span style="font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #5A6266">{{t.prEyebrow}}</span>
+        <h2 style="margin: 0; font-family: Jost, sans-serif; font-weight: 300; font-size: 22px">{{t.prTitle}}</h2>
+      </div>
+      <div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #15191B">
+          <li style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; padding: 18px 0; border-bottom: 1px solid #D5D8D6"><span style="font-size: 17px">{{t.pr1}}</span><span style="font-size: 17px; font-weight: 500; white-space: nowrap">{{t.pr1v}}</span></li>
+          <li style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; padding: 18px 0; border-bottom: 1px solid #D5D8D6"><span style="font-size: 17px">{{t.pr2}}</span><span style="font-size: 17px; font-weight: 500; white-space: nowrap">{{t.pr2v}}</span></li>
+          <li style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; padding: 18px 0; border-bottom: 1px solid #D5D8D6"><span style="font-size: 17px">{{t.pr3}}</span><span style="font-size: 17px; font-weight: 500; white-space: nowrap">{{t.pr3v}}</span></li>
+          <li style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; padding: 18px 0; border-bottom: 1px solid #D5D8D6"><span style="font-size: 17px">{{t.pr4}}</span><span style="font-size: 17px; font-weight: 500; white-space: nowrap">{{t.pr4v}}</span></li>
+        </ul>
+        <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #5A6266">{{t.prNote}}</p>
+        <a href="/bestill/?sted=kvalheim" onClick="{{markPlace}}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 30px; background: #1F3B40; color: #FFFFFF; text-decoration: none; font-family: Jost, sans-serif; font-size: 15px; letter-spacing: 0.16em; text-transform: uppercase">{{t.prOrder}}<svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><line x1="0" y1="7" x2="21" y2="7"></line><polyline points="15,1 21,7 15,13"></polyline></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Terrassen -->
+  <section style="padding: 0 clamp(16px, 4vw, 48px) clamp(72px, 10vw, 140px)">
+    <div style="max-width: 1344px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+      <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid #D5D8D6; padding-bottom: 16px">
+        <h2 style="margin: 0; font-family: Jost, sans-serif; font-weight: 300; font-size: clamp(30px, 3vw, 44px)">{{t.terTitle}}</h2>
+        <span style="font-size: 15px; color: #5A6266">{{t.terSub}}</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px">
+        <img loading="lazy" decoding="async" src="/media/a3c8cbee035a69e8210fb4ddd3cdb7b5.jpg" alt="{{t.aTer1}}" style="flex: 2 1 520px; min-width: 0; height: 34rem; object-fit: cover">
+        <img loading="lazy" decoding="async" src="/media/da8f73ed56a4d483db27f8de25a02e0b.jpg" alt="{{t.aTer2}}" style="flex: 1 1 300px; min-width: 0; height: 34rem; object-fit: cover; object-position: 50% 55%">
+      </div>
+      <a href="/kvalheim/bilder/#terrassen" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none">{{t.moreTer}}</a>
+    </div>
+  </section>
+
+  <!-- Inne -->
+  <section style="padding: 0 clamp(16px, 4vw, 48px) clamp(72px, 10vw, 140px)">
+    <div style="max-width: 1344px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+      <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid #D5D8D6; padding-bottom: 16px">
+        <h2 style="margin: 0; font-family: Jost, sans-serif; font-weight: 300; font-size: clamp(30px, 3vw, 44px)">{{t.inTitle}}</h2>
+        <span style="font-size: 15px; color: #5A6266">{{t.inSub}}</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px">
+        <img loading="lazy" decoding="async" src="/media/5c50327f3abd9b5346255b05bc9283d2.jpg" alt="{{t.aIn1}}" style="flex: 2 1 520px; min-width: 0; height: 30rem; object-fit: cover">
+        <img loading="lazy" decoding="async" src="/media/6a679fabec9fba19603149942ca11433.jpg" alt="{{t.aIn2}}" style="flex: 1 1 300px; min-width: 0; height: 30rem; object-fit: cover">
+        <img loading="lazy" decoding="async" src="/media/1d19f3a07adca2104a1cf7b55f34c3d4.jpg" alt="{{t.aIn3}}" style="flex: 1 1 300px; min-width: 0; height: 30rem; object-fit: cover">
+      </div>
+      <a href="/kvalheim/bilder/#inne" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none">{{t.moreIn}}</a>
+    </div>
+  </section>
+
+  <!-- Båt og fiske -->
+  <section id="baat" style="padding: 0 clamp(16px, 4vw, 48px) clamp(72px, 10vw, 140px)">
+    <div style="max-width: 1344px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 48px 80px">
+        <div style="flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+          <span style="font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #5A6266">{{t.boatEyebrow}}</span>
+          <h2 style="margin: 0; font-family: Jost, sans-serif; font-weight: 300; font-size: clamp(32px, 3.6vw, 52px); line-height: 1.15">{{t.boatTitle}}</h2>
+          <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #4A5256; max-width: 36rem">{{t.boatText}}</p>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; padding-top: 18px; border-top: 1px solid #D5D8D6">
+            <span style="font-size: 16px">{{t.boatPrice}}</span>
+            <a href="/bestill/?sted=kvalheim" onClick="{{markPlace}}" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; background: #1F3B40; color: #FFFFFF; text-decoration: none; font-family: Jost, sans-serif; font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase">{{t.reserveBoat}}</a>
+          </div>
+        </div>
+        <div style="flex: 1 1 320px; min-width: 0; max-width: 420px; display: flex; flex-direction: column; gap: 10px">
+          <video src="/media/86f606ed8e8ac90a756d63292c05f49d.mp4" poster="/media/ec8d34347f9691878950c9bb7a312622.jpg" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" aria-label="{{t.aVideo}}" style="width: 100%; height: 40rem; object-fit: cover; background: #2E3A3D"></video>
+          <span style="font-size: 14px; color: #5A6266">{{t.videoCap}}</span>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px">
+        <img loading="lazy" decoding="async" src="/media/d24f4914b4e3a066ac97873b1726302e.jpg" alt="{{t.aBoat1}}" style="flex: 1 1 300px; min-width: 0; height: 30rem; object-fit: cover">
+        <img loading="lazy" decoding="async" src="/media/3a26dac5710dec81a93a6c1341daf10b.jpg" alt="{{t.aBoat2}}" style="flex: 1 1 300px; min-width: 0; height: 30rem; object-fit: cover">
+      </div>
+      <a href="/kvalheim/bilder/#baatplass" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none">{{t.moreBoat}}</a>
+    </div>
+  </section>
+
+  <!-- Gjesteinfo -->
+  <section style="padding: 0 clamp(16px, 4vw, 48px) clamp(72px, 10vw, 140px)">
+    <div style="max-width: 1344px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: stretch; gap: 0; background: #FFFFFF; border: 1px solid #D5D8D6">
+      <img loading="lazy" decoding="async" src="/media/10a41b0c7503e85669038e528e5893e8.jpg" alt="{{t.aGuest}}" style="flex: 1 1 300px; min-width: 0; height: 26rem; object-fit: cover">
+      <div style="flex: 999 1 420px; min-width: 0; padding: clamp(28px, 4vw, 56px); display: flex; flex-direction: column; justify-content: center; gap: 18px">
+        <span style="font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #5A6266">{{t.guestEyebrow}}</span>
+        <h2 style="margin: 0; font-family: Jost, sans-serif; font-weight: 300; font-size: clamp(28px, 3vw, 40px); line-height: 1.2">{{t.guestTitle}}</h2>
+        <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #4A5256; max-width: 36rem">{{t.guestText}}</p>
+        <a href="/kvalheim/gaesteinfo/" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; background: #15191B; color: #FFFFFF; text-decoration: none; font-family: Jost, sans-serif; font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase">{{t.openGuest}}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Airbnb-gjester -->
+  <section id="book" style="background: #1F3B40; color: #FFFFFF; padding: clamp(64px, 8vw, 112px) clamp(16px, 4vw, 48px)">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 40px">
+      <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+        <span style="font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #D3DEDF">{{t.airEyebrow}}</span>
+        <h2 style="margin: 0; font-family: Jost, sans-serif; font-weight: 300; font-size: clamp(32px, 3.6vw, 52px); line-height: 1.15">{{t.airTitle}}</h2>
+        <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #E6ECEC; max-width: 38rem">{{t.airText}}</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px">
+        <a href="/bestill/?sted=kvalheim" onClick="{{markPlace}}" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; background: #FFFFFF; color: #15191B; text-decoration: none; font-family: Jost, sans-serif; font-size: 15px; letter-spacing: 0.16em; text-transform: uppercase">{{t.rentBoat}}</a>
+        <a href="#top" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; border: 1px solid #FFFFFF; color: #FFFFFF; text-decoration: none; font-family: Jost, sans-serif; font-size: 15px; letter-spacing: 0.16em; text-transform: uppercase">{{t.bookStay}}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Praktisk info -->
+  <section style="padding: clamp(72px, 10vw, 140px) clamp(16px, 4vw, 48px)">
+    <div style="max-width: 1344px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px; border-top: 1px solid #D5D8D6; padding-top: 48px">
+      <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 12px">
+        <span style="font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #5A6266">{{t.addrLabel}}</span>
+        <span style="font-size: 17px; line-height: 1.7">Marøyvegen 152, Alver<br>Kvalheim Fritid, Bøvågen</span>
+      </div>
+      <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 12px">
+        <span style="font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #5A6266">{{t.nearLabel}}</span>
+        <span style="font-size: 17px; line-height: 1.7; white-space: pre-line">{{t.nearText}}</span>
+      </div>
+      <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 12px">
+        <span style="font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #5A6266">{{t.arrLabel}}</span>
+        <span style="font-size: 17px; line-height: 1.7; white-space: pre-line">{{t.arrText}}</span>
+      </div>
+    </div>
+  </section>
+
+  <footer style="background: #15191B; color: #C9D0CE; padding: 48px clamp(16px, 4vw, 48px)">
+    <div style="max-width: 1344px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
+      <a href="/" style="font-family: Jost, sans-serif; font-size: 20px; letter-spacing: 0.24em; color: #F2F3F1; text-decoration: none">KVALHEIM SJØBOD</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 14px">
+        <a href="/kvalheim/bilder/" style="color: #C9D0CE; text-decoration: none">{{t.fPhotos}}</a>
+        <a href="/kvalheim/gaesteinfo/" style="color: #C9D0CE; text-decoration: none">{{t.fGuest}}</a>
+        <a href="#top" style="color: #C9D0CE; text-decoration: none">{{t.terms}}</a>
+        <a href="#top" style="color: #C9D0CE; text-decoration: none">{{t.privacy}}</a>
+        <a href="/" style="color: #C9D0CE; text-decoration: none">{{t.fAll}}</a>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc></template>
+<script src="/js/preact.min.js"></script>
+<script src="/js/dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var lang = null;
+    try { var q = new URLSearchParams(window.location.search).get('lang'); if (q === 'de' || q === 'no' || q === 'en') lang = q; } catch (e) {}
+    if (!lang) { try { var st = window.localStorage.getItem('bv-lang'); if (st === 'de' || st === 'no' || st === 'en') lang = st; } catch (e) {} }
+    if (!lang) {
+      var nav = '';
+      try { nav = (navigator.language || '').toLowerCase(); } catch (e) {}
+      lang = (nav.indexOf('nb') === 0 || nav.indexOf('nn') === 0 || nav.indexOf('no') === 0) ? 'no' : (nav.indexOf('en') === 0 ? 'en' : 'de');
+    }
+    this.state = { lang: lang };
+  }
+  setLang(l) {
+    this.setState({ lang: l });
+    try { window.localStorage.setItem('bv-lang', l); } catch (e) {}
+    try { document.documentElement.lang = (l === 'no' ? 'nb' : l); } catch (e) {}
+  }
+  componentDidMount() {
+    try { document.documentElement.lang = (this.state.lang === 'no' ? 'nb' : this.state.lang); } catch (e) {}
+  }
+  renderVals() {
+    var self = this;
+    var L = this.state.lang;
+    var T = {
+ "no": {
+  "allPlaces": "Alle steder",
+  "navPhotos": "Bilder",
+  "navGuest": "Gjesteinfo",
+  "book": "Book",
+  "aHero": "Utsikt fra balkongen i rorbua over sjøen og holmene",
+  "heroEyebrow": "Bøvågen på Radøy · nord for Bergen",
+  "heroLead": "Rorbu helt nede ved sjøen, med boblebad på terrassen, badstue inne og egne fiskebåter ved flytebrygga.",
+  "welcome": "Velkommen",
+  "introBig": "En rød rorbu i strandkanten, med holmer og åpent hav rett utenfor terrassen.",
+  "introText": "Rorbua ligger i Kvalheim ved Bøvågen på Radøy, nord for Bergen. Her bor du med terrasse mot sjøen, boblebad og grill ute, og vedovn og badstue inne. Rorbua har fire soverom og plass til ti personer. Båtene ligger klare ved flytebrygga, og sløyerommet ligger like ved båtplassen.",
+  "f1": "4 soverom",
+  "f2": "10 sengeplasser",
+  "f3": "Boblebad og badstue",
+  "f4": "3 båter til leie",
+  "f5": "Sløyerom ved brygga",
+  "terTitle": "Terrassen mot sjøen",
+  "terSub": "Boblebad, grill og langbord",
+  "aTer1": "Langbord og grill på terrassen med utsikt over sjøen",
+  "aTer2": "Boblebad i vintersol med utsikt over sjøen",
+  "moreTer": "Flere bilder av terrassen →",
+  "inTitle": "Inne i rorbua",
+  "inSub": "Stue med vedovn, kjøkken, badstue og vaskerom",
+  "aIn1": "Stue med skinnsofa, vedovn og dør ut til terrassen",
+  "aIn2": "Kjøkken med komfyr, oppvaskmaskin og stort kjøleskap",
+  "aIn3": "Soverom med dobbeltseng og garderobeskap",
+  "moreIn": "Se alle rom →",
+  "boatEyebrow": "Båt og fiske",
+  "boatTitle": "Ut mellom holmene",
+  "boatText": "Tre båter ligger klare ved flytebrygga: Øien 530 og Øien 620 med 50–60 hk påhengsmotor, ekkolodd og kartplotter. Sløyerommet ligger ved båtplassen, og vi er registrert turistfiskebedrift, så fangsten kan dokumenteres for utførsel.",
+  "boatPrice": "1 000 kr per båt per dag · depositum 500 €",
+  "reserveBoat": "Reserver båt",
+  "aVideo": "Film: båttur gjennom et smalt sund mellom skogkledde holmer",
+  "videoCap": "Båttur i nærområdet",
+  "aBoat1": "Flytebrygga med fiskebåtene",
+  "aBoat2": "Sløyerom med stålbord og spylerslanger",
+  "moreBoat": "Flere bilder av båtplassen →",
+  "aGuest": "Gangen i rorbua med inngangsdør",
+  "guestEyebrow": "For gjester · Für Gäste · For guests",
+  "guestTitle": "Gjesteinformasjon og sjekklister",
+  "guestText": "Alt om huset, båten, fiske og FishReg, nødnumre og sjekkliste for utvask, samlet på én side for mobilen. På tysk, norsk og engelsk.",
+  "openGuest": "Åpne gjesteinfo",
+  "airEyebrow": "Har du booket via Airbnb?",
+  "airTitle": "Lei båt direkte her",
+  "airText": "Overnattingen kan du bestille hos oss eller via Airbnb. Båten leier og betaler du her, med kort, Apple Pay eller Google Pay.",
+  "rentBoat": "Lei båt",
+  "bookStay": "Book overnatting",
+  "addrLabel": "Adresse",
+  "nearLabel": "I nærheten",
+  "nearText": "Bunnpris Bøvågen (også bensin)\nCOOP og REMA 1000 på Manger",
+  "arrLabel": "Ankomst",
+  "arrText": "Fleksibel innsjekk og utsjekk\n– avtales på forhånd",
+  "fPhotos": "Bilder",
+  "fGuest": "Gjesteinfo",
+  "terms": "Vilkår for leie",
+  "privacy": "Personvern",
+  "fAll": "Alle steder",
+  "prEyebrow": "Priser",
+  "prTitle": "Leie og tillegg",
+  "pr1": "Leie av båt",
+  "pr1v": "1 000 kr per båt per dag",
+  "pr2": "Leie av sengetøy",
+  "pr2v": "300 kr per sett",
+  "pr3": "Utvask",
+  "pr3v": "1 500 kr",
+  "pr4": "Strøm (etter forbruk)",
+  "pr4v": "2 kr per kWh",
+  "prNote": "Alle priser er i norske kroner. Depositum for båt: 500 euro.",
+  "prOrder": "Bestill og betal"
+ },
+ "de": {
+  "allPlaces": "Alle Orte",
+  "navPhotos": "Bilder",
+  "navGuest": "Gästeinfo",
+  "book": "Buchen",
+  "aHero": "Blick vom Balkon des Rorbu über das Meer und die Schären",
+  "heroEyebrow": "Bøvågen auf Radøy · nördlich von Bergen",
+  "heroLead": "Ein Rorbu direkt am Meer – mit Whirlpool auf der Terrasse, Sauna im Haus und eigenen Angelbooten am Schwimmsteg.",
+  "welcome": "Willkommen",
+  "introBig": "Ein rotes Rorbu am Ufer, mit Schären und offenem Meer direkt vor der Terrasse.",
+  "introText": "Das Rorbu liegt in Kvalheim bei Bøvågen auf Radøy, nördlich von Bergen. Sie wohnen mit Terrasse zum Meer, Whirlpool und Grill draußen sowie Kaminofen und Sauna drinnen. Das Haus hat vier Schlafzimmer und Platz für zehn Personen. Die Boote liegen startklar am Schwimmsteg, und der Schlachtraum befindet sich direkt beim Bootsplatz.",
+  "f1": "4 Schlafzimmer",
+  "f2": "10 Schlafplätze",
+  "f3": "Whirlpool und Sauna",
+  "f4": "3 Mietboote",
+  "f5": "Schlachtraum am Steg",
+  "terTitle": "Die Terrasse am Meer",
+  "terSub": "Whirlpool, Grill und langer Tisch",
+  "aTer1": "Langer Tisch und Grill auf der Terrasse mit Meerblick",
+  "aTer2": "Whirlpool in der Wintersonne mit Meerblick",
+  "moreTer": "Mehr Bilder der Terrasse →",
+  "inTitle": "Im Rorbu",
+  "inSub": "Wohnzimmer mit Kaminofen, Küche, Sauna und Waschraum",
+  "aIn1": "Wohnzimmer mit Ledersofa, Kaminofen und Tür zur Terrasse",
+  "aIn2": "Küche mit Herd, Spülmaschine und großem Kühlschrank",
+  "aIn3": "Schlafzimmer mit Doppelbett und Kleiderschrank",
+  "moreIn": "Alle Räume ansehen →",
+  "boatEyebrow": "Boot und Angeln",
+  "boatTitle": "Hinaus zwischen die Schären",
+  "boatText": "Drei Boote liegen startklar am Schwimmsteg: Øien 530 und Øien 620 mit 50–60 PS Außenborder, Echolot und Kartenplotter. Der Schlachtraum liegt direkt am Bootsplatz, und als registrierter Tourismusfischereibetrieb können wir Ihren Fang für die Ausfuhr dokumentieren.",
+  "boatPrice": "1.000 NOK pro Boot und Tag · Kaution 500 €",
+  "reserveBoat": "Boot reservieren",
+  "aVideo": "Film: Bootsfahrt durch einen schmalen Sund zwischen bewaldeten Schären",
+  "videoCap": "Bootsfahrt in der Umgebung",
+  "aBoat1": "Der Schwimmsteg mit den Angelbooten",
+  "aBoat2": "Schlachtraum mit Edelstahltischen und Spülschläuchen",
+  "moreBoat": "Mehr Bilder vom Bootsplatz →",
+  "aGuest": "Flur im Rorbu mit Eingangstür",
+  "guestEyebrow": "Für Gäste",
+  "guestTitle": "Gästeinformation und Checklisten",
+  "guestText": "Alles zu Haus, Boot, Angeln und FishReg, Notrufnummern und die Checkliste für die Abreise – auf einer Seite fürs Handy. Auf Deutsch, Norwegisch und Englisch.",
+  "openGuest": "Gästeinfo öffnen",
+  "airEyebrow": "Über Airbnb gebucht?",
+  "airTitle": "Boot direkt hier mieten",
+  "airText": "Die Unterkunft können Sie bei uns oder über Airbnb buchen. Das Boot mieten und bezahlen Sie hier – mit Karte, Apple Pay oder Google Pay.",
+  "rentBoat": "Boot mieten",
+  "bookStay": "Unterkunft buchen",
+  "addrLabel": "Adresse",
+  "nearLabel": "In der Nähe",
+  "nearText": "Bunnpris Bøvågen (auch Benzin)\nCOOP und REMA 1000 in Manger",
+  "arrLabel": "Anreise",
+  "arrText": "Flexibler Check-in und Check-out\n– nach Absprache",
+  "fPhotos": "Bilder",
+  "fGuest": "Gästeinfo",
+  "terms": "Mietbedingungen",
+  "privacy": "Datenschutz",
+  "fAll": "Alle Orte",
+  "prEyebrow": "Preise",
+  "prTitle": "Mieten & Extras",
+  "pr1": "Bootsmiete",
+  "pr1v": "1.000 NOK pro Boot und Tag",
+  "pr2": "Bettwäsche (Miete)",
+  "pr2v": "300 NOK pro Set",
+  "pr3": "Endreinigung",
+  "pr3v": "1.500 NOK",
+  "pr4": "Strom (nach Verbrauch)",
+  "pr4v": "2 NOK pro kWh",
+  "prNote": "Alle Preise in norwegischen Kronen (NOK). Kaution für das Boot: 500 Euro.",
+  "prOrder": "Bestellen & bezahlen"
+ },
+ "en": {
+  "allPlaces": "All places",
+  "navPhotos": "Photos",
+  "navGuest": "Guest info",
+  "book": "Book",
+  "aHero": "View from the rorbu balcony over the sea and islets",
+  "heroEyebrow": "Bøvågen on Radøy · north of Bergen",
+  "heroLead": "A rorbu right by the sea, with a hot tub on the terrace, a sauna inside and our own fishing boats at the floating pontoon.",
+  "welcome": "Welcome",
+  "introBig": "A red rorbu at the water’s edge, with islets and open sea right outside the terrace.",
+  "introText": "The rorbu is in Kvalheim near Bøvågen on Radøy, north of Bergen. You stay with a terrace facing the sea, a hot tub and grill outside, and a wood stove and sauna inside. It has four bedrooms and room for ten people. The boats are ready at the floating pontoon, and the gutting room is right next to the berths.",
+  "f1": "4 bedrooms",
+  "f2": "10 beds",
+  "f3": "Hot tub and sauna",
+  "f4": "3 boats for rent",
+  "f5": "Gutting room by the pontoon",
+  "terTitle": "The terrace by the sea",
+  "terSub": "Hot tub, grill and long table",
+  "aTer1": "Long table and grill on the terrace with sea view",
+  "aTer2": "Hot tub in the winter sun with sea view",
+  "moreTer": "More photos of the terrace →",
+  "inTitle": "Inside the rorbu",
+  "inSub": "Living room with wood stove, kitchen, sauna and laundry room",
+  "aIn1": "Living room with leather sofa, wood stove and door to the terrace",
+  "aIn2": "Kitchen with stove, dishwasher and large fridge",
+  "aIn3": "Bedroom with double bed and wardrobe",
+  "moreIn": "See all rooms →",
+  "boatEyebrow": "Boat and fishing",
+  "boatTitle": "Out among the islets",
+  "boatText": "Three boats are ready at the floating pontoon: Øien 530 and Øien 620 with 50–60 hp outboards, sonar and chart plotter. The gutting room is right by the berths, and as a registered tourist fishing business we can document your catch for export.",
+  "boatPrice": "NOK 1,000 per boat per day · deposit 500 €",
+  "reserveBoat": "Reserve a boat",
+  "aVideo": "Film: boat trip through a narrow sound between wooded islets",
+  "videoCap": "Boat trip nearby",
+  "aBoat1": "The floating pontoon with the fishing boats",
+  "aBoat2": "Gutting room with steel tables and wash hoses",
+  "moreBoat": "More photos of the berths →",
+  "aGuest": "Hallway in the rorbu with front door",
+  "guestEyebrow": "For guests",
+  "guestTitle": "Guest information and checklists",
+  "guestText": "Everything about the house, the boat, fishing and FishReg, emergency numbers and the departure checklist – on one page for your phone. In German, Norwegian and English.",
+  "openGuest": "Open guest info",
+  "airEyebrow": "Booked via Airbnb?",
+  "airTitle": "Rent a boat right here",
+  "airText": "You can book the stay with us or via Airbnb. Rent and pay for the boat here – by card, Apple Pay or Google Pay.",
+  "rentBoat": "Rent a boat",
+  "bookStay": "Book your stay",
+  "addrLabel": "Address",
+  "nearLabel": "Nearby",
+  "nearText": "Bunnpris Bøvågen (also petrol)\nCOOP and REMA 1000 in Manger",
+  "arrLabel": "Arrival",
+  "arrText": "Flexible check-in and check-out\n– by arrangement",
+  "fPhotos": "Photos",
+  "fGuest": "Guest info",
+  "terms": "Rental terms",
+  "privacy": "Privacy",
+  "fAll": "All places",
+  "prEyebrow": "Prices",
+  "prTitle": "Rentals & extras",
+  "pr1": "Boat rental",
+  "pr1v": "NOK 1,000 per boat per day",
+  "pr2": "Bed linen rental",
+  "pr2v": "NOK 300 per set",
+  "pr3": "Final cleaning",
+  "pr3v": "NOK 1,500",
+  "pr4": "Electricity (by usage)",
+  "pr4v": "NOK 2 per kWh",
+  "prNote": "All prices in Norwegian kroner (NOK). Boat deposit: 500 euros.",
+  "prOrder": "Order & pay"
+ }
+};
+    var langs = [['de', 'DE'], ['no', 'NO'], ['en', 'EN']].map(function (p) {
+      var on = p[0] === L;
+      var base = 'min-width: 44px; min-height: 40px; padding: 0 10px; cursor: pointer; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; ';
+      return {
+        label: p[1], pressed: on ? 'true' : 'false',
+        pick: function () { self.setLang(p[0]); },
+        styleDark: base + 'border: 1px solid #FFFFFF; background: ' + (on ? '#FFFFFF' : 'transparent') + '; color: ' + (on ? '#15191B' : '#FFFFFF'),
+        styleLight: base + 'border: 1px solid #15191B; background: ' + (on ? '#15191B' : 'transparent') + '; color: ' + (on ? '#FFFFFF' : '#15191B')
+      };
+    });
+    return { t: T[L], langs: langs, markPlace: function () { try { window.localStorage.setItem('bv-sted', 'kvalheim'); } catch (e) {} } };
+  }
+}
+DCLite.mount(Component, {});
+</script>
+</body>
+</html>

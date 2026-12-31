@@ -38,7 +38,7 @@ window.BESTILL = {
       { id: 'clean', price: 1500, unit: 'fixed', max: 1 },
       { id: 'power', price: 2, unit: 'perKwh', kwh: true }
     ] },
-    kvalheim: { name: 'Kvalheim Sjøbod', where: 'Bøvågen', back: '/', items: [
+    kvalheim: { name: 'Kvalheim Sjøbod', where: 'Bøvågen', back: '/kvalheim/', items: [
       { id: 'boat', price: 1000, unit: 'perBoatDay', perDay: true, max: 3, note: { no: 'Depositum for båt (500 €) kan betales under, eller ordnes ved overlevering.', de: 'Die Bootskaution (500 €) können Sie unten bezahlen oder bei der Übergabe regeln.', en: 'The boat deposit (500 €) can be paid below or arranged at handover.' } },
       { id: 'deposit', eur: 500, unit: 'refund', max: 1, noteAlways: true, note: { no: 'Valgfritt. Kan også ordnes ved overlevering. Betales tilbake når båten er levert i orden.', de: 'Optional. Kann auch bei der Übergabe geregelt werden. Wird erstattet, wenn das Boot in Ordnung zurückgegeben wurde.', en: 'Optional. Can also be arranged at handover. Refunded once the boat has been returned in good order.' } },
       { id: 'linen', price: 300, unit: 'perSet', max: 10 },

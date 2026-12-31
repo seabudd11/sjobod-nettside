@@ -5,8 +5,8 @@
 [functions]
   node_bundler = "esbuild"
 
-# Midlertidig: forsiden sender videre til bestillingssiden til resten av nettsiden er lagt inn.
-[[redirects]]
-  from = "/"
-  to = "/bestill/"
-  status = 302
+# Bilder og filmer endres aldri under samme navn – la nettleseren huske dem lenge
+[[headers]]
+  for = "/media/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

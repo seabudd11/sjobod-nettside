@@ -5,6 +5,7 @@
   "description": "Nettside for Hagerstrand og Kvalheim Sjøbod med betaling av ekstrautstyr via Stripe",
   "dependencies": {
     "nodemailer": "^6.10.1",
+    "preact": "^10.29.8",
     "stripe": "^17.0.0"
   }
 }

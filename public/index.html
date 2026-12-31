@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hagerstrand – sommerhus ved fjorden på Garnes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2F3F1}
+a{color:#15191B}a:hover{color:#1F3B40}
+html{scroll-behavior:smooth}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="dc-tpl"><x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2F3F1}
+a{color:#15191B}a:hover{color:#1F3B40}
+html{scroll-behavior:smooth}
+</style>
+</helmet>
+<div style="position: relative; font-family: Inter, system-ui, sans-serif; color: #15191B; background: #F2F3F1; min-width: 0">
+
+  <!-- Kompakt topplinje som dukker opp når man har scrollet forbi bildet -->
+  <sc-if value="{{scrolled}}" hint-placeholder-val="{{ false }}">
+    <div style="position: fixed; top: 0; left: 0; right: 0; z-index: 40; background: #F2F3F1; border-bottom: 1px solid #D5D8D6; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 10px clamp(16px, 4vw, 48px)">
+      <button onClick="{{openMenu}}" aria-label="{{t.h46}}" style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 4px; background: none; border: 0; cursor: pointer; font-family: Jost, sans-serif; font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase; color: #15191B">
+        <svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><line x1="0" y1="1" x2="22" y2="1"></line><line x1="0" y1="7" x2="22" y2="7"></line><line x1="0" y1="13" x2="22" y2="13"></line></svg>
+        <span>{{t.h57}}</span>
+      </button>
+      <a href="#top" style="font-family: Jost, sans-serif; font-weight: 400; font-size: 20px; letter-spacing: 0.32em; text-decoration: none; color: #15191B">HAGERSTRAND</a>
+      <a href="#book" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; background: {{accent}}; color: #FFFFFF; text-decoration: none; font-family: Jost, sans-serif; font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase">{{t.h58}}</a>
+    </div>
+  </sc-if>
+
+  <!-- Sidemeny -->
+  <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+    <div style="position: fixed; inset: 0; z-index: 50; display: flex">
+      <nav aria-label="{{t.h47}}" style="position: relative; z-index: 2; width: min(440px, 100%); box-sizing: border-box; background: #15191B; color: #F2F3F1; padding: 28px clamp(24px, 4vw, 48px) 40px; display: flex; flex-direction: column; gap: 40px; overflow-y: auto">
+        <button onClick="{{closeMenu}}" aria-label="{{t.h48}}" style="align-self: flex-start; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0; background: none; border: 0; cursor: pointer; color: #F2F3F1; font-family: Jost, sans-serif; font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><line x1="1" y1="1" x2="17" y2="17"></line><line x1="17" y1="1" x2="1" y2="17"></line></svg>
+          <span>{{t.h59}}</span>
+        </button>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #A9B2B0">{{t.h42}}</span>
+          <a href="#sommerhuset" onClick="{{closeMenu}}" style="font-family: Jost, sans-serif; font-weight: 300; font-size: 34px; line-height: 1.35; color: #F2F3F1; text-decoration: none">Hagerstrand</a>
+          <a href="/kvalheim/" onClick="{{closeMenu}}" style="font-family: Jost, sans-serif; font-weight: 300; font-size: 34px; line-height: 1.35; color: #F2F3F1; text-decoration: none">Kvalheim Sjøbod</a>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #A9B2B0">{{t.h43}}</span>
+          <a href="#utstyr" onClick="{{closeMenu}}" style="font-family: Jost, sans-serif; font-weight: 300; font-size: 34px; line-height: 1.35; color: #F2F3F1; text-decoration: none">{{t.h60}}</a>
+          <a href="#utstyr" onClick="{{closeMenu}}" style="font-family: Jost, sans-serif; font-weight: 300; font-size: 34px; line-height: 1.35; color: #F2F3F1; text-decoration: none">{{t.h56}}</a>
+          <a href="#utstyr" onClick="{{closeMenu}}" style="font-family: Jost, sans-serif; font-weight: 300; font-size: 34px; line-height: 1.35; color: #F2F3F1; text-decoration: none">{{t.h52}}</a>
+          <a href="/bestill/?sted=hag" onClick="{{orderClick}}" style="font-family: Jost, sans-serif; font-weight: 300; font-size: 34px; line-height: 1.35; color: #F2F3F1; text-decoration: none">{{t.prOrder}}</a>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #A9B2B0">{{t.h61}}</span>
+          <a href="/hagerstrand/bilder/" onClick="{{closeMenu}}" style="font-family: Jost, sans-serif; font-weight: 300; font-size: 24px; line-height: 1.5; color: #F2F3F1; text-decoration: none">{{t.h39}}</a>
+          <a href="#praktisk" onClick="{{closeMenu}}" style="font-family: Jost, sans-serif; font-weight: 300; font-size: 24px; line-height: 1.5; color: #F2F3F1; text-decoration: none">{{t.h40}}</a>
+          <a href="#kontakt" onClick="{{closeMenu}}" style="font-family: Jost, sans-serif; font-weight: 300; font-size: 24px; line-height: 1.5; color: #F2F3F1; text-decoration: none">{{t.h53}}</a>
+        </div>
+        <div style="margin-top: auto"><div role="group" aria-label="Sprache / Språk / Language" style="display: flex; gap: 4px"><sc-for list="{{langs}}" as="l" hint-placeholder-count="3"><button onClick="{{l.pick}}" aria-pressed="{{l.pressed}}" style="{{l.styleDark}}">{{l.label}}</button></sc-for></div></div>
+      </nav>
+      <button onClick="{{closeMenu}}" aria-label="{{t.h48}}" style="flex: 1 1 auto; border: 0; padding: 0; margin: 0; background: rgba(21,25,27,0.55); cursor: pointer"></button>
+    </div>
+  </sc-if>
+
+  <!-- HERO: helsides bilde -->
+  <section id="top" style="position: relative; min-height: 52rem; background: #3A4547; color: #FFFFFF; display: flex; flex-direction: column; overflow: hidden">
+    <img src="{{heroStill}}" alt="{{t.h19}}" fetchpriority="high" decoding="async" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; background: #3A4547">
+    <sc-if value="{{videoOn}}" hint-placeholder-val="{{ false }}">
+      <video src="{{videoSrc}}" poster="{{heroStill}}" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="auto" onPlaying="{{videoPlaying}}" aria-hidden="true" style="{{videoStyle}}"></video>
+    </sc-if>
+    <div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(12,18,20,0.30)"></div>
+    <header style="position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 24px clamp(16px, 4vw, 48px)">
+      <button onClick="{{openMenu}}" aria-label="{{t.h46}}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 4px; background: none; border: 0; cursor: pointer; color: #FFFFFF; font-family: Jost, sans-serif; font-size: 15px; letter-spacing: 0.16em; text-transform: uppercase">
+        <svg width="26" height="16" viewBox="0 0 26 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><line x1="0" y1="1" x2="26" y2="1"></line><line x1="0" y1="8" x2="26" y2="8"></line><line x1="0" y1="15" x2="26" y2="15"></line></svg>
+        <span>{{t.h57}}</span>
+      </button>
+      <a href="#top" style="font-family: Jost, sans-serif; font-weight: 400; font-size: 24px; letter-spacing: 0.36em; color: #FFFFFF; text-decoration: none">HAGERSTRAND</a>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
+        <div role="group" aria-label="Sprache / Språk / Language" style="display: flex; gap: 4px"><sc-for list="{{langs}}" as="l" hint-placeholder-count="3"><button onClick="{{l.pick}}" aria-pressed="{{l.pressed}}" style="{{l.styleDark}}">{{l.label}}</button></sc-for></div>
+        <a href="/bestill/?sted=hag" onClick="{{markPlace}}" style="display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF; text-decoration: none; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">{{t.prOrder}}</a>
+        <a href="#praktisk" style="display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF; text-decoration: none; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">{{t.navGuest}}</a>
+        <a href="/hagerstrand/bilder/" style="display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF; text-decoration: none; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">{{t.navPhotos}}</a>
+        <a href="#book" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 24px; border: 1px solid #FFFFFF; color: #FFFFFF; text-decoration: none; font-family: Jost, sans-serif; font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase">{{t.h58}}</a>
+      </div>
+    </header>
+    <div style="position: relative; z-index: 2; margin-top: auto; padding: 0 clamp(16px, 4vw, 48px) 56px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px">
+      <div style="display: flex; flex-direction: column; gap: 18px; max-width: 46rem">
+        <span style="font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #E3E7E6">{{t.h23}}</span>
+        <h1 style="margin: 0; font-family: Jost, sans-serif; font-weight: 300; font-size: clamp(44px, 6vw, 88px); line-height: 1.02; letter-spacing: -0.01em; white-space: pre-line">{{t.h1}}</h1>
+        <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #E3E7E6; max-width: 32rem">{{t.h11}}</p>
+      </div>
+      <a href="#velg" style="display: flex; flex-direction: column; align-items: center; gap: 10px; min-height: 44px; color: #FFFFFF; text-decoration: none; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase">
+        <span>{{t.h54}}</span>
+        <svg width="16" height="28" viewBox="0 0 16 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><line x1="8" y1="0" x2="8" y2="26"></line><polyline points="1,19 8,26 15,19"></polyline></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- Intro -->
+  <section id="sommerhuset" style="padding: clamp(72px, 10vw, 140px) clamp(16px, 4vw, 48px)">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px 80px">
+      <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 12px">
+        <span style="font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #5A6266">{{t.h49}}</span>
+        <span style="font-family: Jost, sans-serif; font-weight: 300; font-size: 22px; color: #15191B">Hagerstrand</span>
+      </div>
+      <div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+        <p style="margin: 0; font-family: Jost, sans-serif; font-weight: 300; font-size: clamp(28px, 3vw, 40px); line-height: 1.3">{{t.h9}}</p>
+        <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #4A5256; max-width: 40rem">{{t.h5}}</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px 40px; padding-top: 12px; border-top: 1px solid #D5D8D6; font-size: 15px; color: #4A5256">
+          <span>{{t.h50}}</span>
+          <span>{{t.h34}}</span>
+          <span>{{t.h31}}</span>
+          <span>{{t.h32}}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Priser -->
+  <section id="priser" style="padding: 0 clamp(16px, 4vw, 48px) clamp(72px, 10vw, 140px)">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px 80px">
+      <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 12px">
+        <span style="font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #5A6266">{{t.prEyebrow}}</span>
+        <h2 style="margin: 0; font-family: Jost, sans-serif; font-weight: 300; font-size: 22px">{{t.prTitle}}</h2>
+      </div>
+      <div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #15191B">
+          <li style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; padding: 18px 0; border-bottom: 1px solid #D5D8D6"><span style="font-size: 17px">{{t.pr1}}</span><span style="font-size: 17px; font-weight: 500; white-space: nowrap">{{t.pr1v}}</span></li>
+          <li style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; padding: 18px 0; border-bottom: 1px solid #D5D8D6"><span style="font-size: 17px">{{t.pr2}}</span><span style="font-size: 17px; font-weight: 500; white-space: nowrap">{{t.pr2v}}</span></li>
+          <li style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; padding: 18px 0; border-bottom: 1px solid #D5D8D6"><span style="font-size: 17px">{{t.pr3}}</span><span style="font-size: 17px; font-weight: 500; white-space: nowrap">{{t.pr3v}}</span></li>
+          <li style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; padding: 18px 0; border-bottom: 1px solid #D5D8D6"><span style="font-size: 17px">{{t.pr4}}</span><span style="font-size: 17px; font-weight: 500; white-space: nowrap">{{t.pr4v}}</span></li>
+          <li style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; padding: 18px 0; border-bottom: 1px solid #D5D8D6"><span style="font-size: 17px">{{t.pr5}}</span><span style="font-size: 17px; font-weight: 500; white-space: nowrap">{{t.pr5v}}</span></li>
+          <li style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; padding: 18px 0; border-bottom: 1px solid #D5D8D6"><span style="font-size: 17px">{{t.pr6}}</span><span style="font-size: 17px; font-weight: 500; white-space: nowrap">{{t.pr6v}}</span></li>
+          <li style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; padding: 18px 0; border-bottom: 1px solid #D5D8D6"><span style="font-size: 17px">{{t.pr7}}</span><span style="font-size: 17px; font-weight: 500; white-space: nowrap">{{t.pr7v}}</span></li>
+        </ul>
+        <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #5A6266">{{t.prNote}}</p>
+        <a href="/bestill/?sted=hag" onClick="{{markPlace}}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 30px; background: #1F3B40; color: #FFFFFF; text-decoration: none; font-family: Jost, sans-serif; font-size: 15px; letter-spacing: 0.16em; text-transform: uppercase">{{t.prOrder}}<svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><line x1="0" y1="7" x2="21" y2="7"></line><polyline points="15,1 21,7 15,13"></polyline></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Helbredde bilde -->
+  <section aria-label="{{t.h33}}" style="padding: 0 0 clamp(72px, 10vw, 140px)">
+    <img loading="lazy" decoding="async" src="/media/16be51d8a4e288cfe2f3e9618b2761b5.jpg" alt="{{t.h13}}" style="display: block; width: 100%; height: 44rem; object-fit: cover; object-position: 50% 60%">
+  </section>
+
+  <!-- Valgene -->
+  <section id="velg" style="padding: 0 clamp(16px, 4vw, 48px) clamp(72px, 10vw, 140px)">
+    <div style="max-width: 1344px; margin: 0 auto; display: flex; flex-direction: column; gap: 80px">
+
+      <div style="display: flex; flex-direction: column; gap: 28px">
+        <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid #D5D8D6; padding-bottom: 16px">
+          <h2 style="margin: 0; font-family: Jost, sans-serif; font-weight: 300; font-size: clamp(30px, 3vw, 44px)">{{t.h42}}</h2>
+          <span style="font-size: 15px; color: #5A6266">{{t.h28}}</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 32px">
+          <a href="#sommerhuset" style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px; text-decoration: none; color: #15191B">
+            <img loading="lazy" decoding="async" src="/media/d681cdfdfa6b46f6c96480e448baf942.jpg" alt="{{t.h15}}" style="display: block; width: 100%; height: 34rem; object-fit: cover; object-position: 50% 35%">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px">
+              <span style="font-family: Jost, sans-serif; font-weight: 400; font-size: 26px">Hagerstrand</span>
+              <span style="font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase">{{t.h51}}</span>
+            </div>
+            <span style="font-size: 16px; line-height: 1.6; color: #4A5256">{{t.h7}}</span>
+          </a>
+          <a href="/kvalheim/" id="sjoboden" style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px; text-decoration: none; color: #15191B">
+            <img loading="lazy" decoding="async" src="/media/e1a4f0e18453f25a21de8154298fbab5.jpg" alt="{{t.h16}}" style="display: block; width: 100%; height: 34rem; object-fit: cover; object-position: 50% 55%">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px">
+              <span style="font-family: Jost, sans-serif; font-weight: 400; font-size: 26px">Kvalheim Sjøbod</span>
+              <span style="font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase">{{t.h51}}</span>
+            </div>
+            <span style="font-size: 16px; line-height: 1.6; color: #4A5256">{{t.h8}}</span>
+          </a>
+        </div>
+      </div>
+
+      <div id="utstyr" style="display: flex; flex-direction: column; gap: 28px">
+        <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid #D5D8D6; padding-bottom: 16px">
+          <h2 style="margin: 0; font-family: Jost, sans-serif; font-weight: 300; font-size: clamp(30px, 3vw, 44px)">{{t.h43}}</h2>
+          <span style="font-size: 15px; color: #5A6266">{{t.h26}}</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 32px">
+          <a href="#book" style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 16px; text-decoration: none; color: #15191B">
+            <img loading="lazy" decoding="async" src="/media/f1eda953ddb52c4634bba9b74eb2eece.jpg" alt="{{t.h20}}" style="display: block; width: 100%; height: 24rem; object-fit: cover; object-position: 70% 60%">
+            <span style="font-family: Jost, sans-serif; font-weight: 400; font-size: 24px">{{t.h60}}</span>
+            <span style="font-size: 16px; line-height: 1.6; color: #4A5256">{{t.h21}}</span>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid #D5D8D6">
+              <span style="font-size: 15px">{{t.h29}}</span>
+              <span style="font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: {{accent}}">{{t.h44}}</span>
+            </div>
+          </a>
+          <a href="/hagerstrand/bilder/#kajakk" style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 16px; text-decoration: none; color: #15191B">
+            <video src="/media/4453b61b5bb66f53710fee446cf95b8f.mp4" poster="/media/5f3fb693d01e2e6af67b3d050caf1556.jpg" preload="metadata" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" aria-label="{{t.kVid}}" style="display: block; width: 100%; height: 24rem; object-fit: cover; object-position: 50% 55%; background: #2E3A3D"></video>
+            <span style="font-family: Jost, sans-serif; font-weight: 400; font-size: 24px">{{t.h56}}</span>
+            <span style="font-size: 16px; line-height: 1.6; color: #4A5256">{{t.h22}}</span>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid #D5D8D6">
+              <span style="font-size: 15px">{{t.pr2v}}</span>
+              <span style="font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: {{accent}}">{{t.kSee}}</span>
+            </div>
+          </a>
+          <a href="/hagerstrand/bilder/#badstue" style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 16px; text-decoration: none; color: #15191B">
+            <img loading="lazy" decoding="async" src="/media/45ca4d54cd178c4039ddb413d346af34.jpg" alt="{{t.h12}}" style="display: block; width: 100%; height: 24rem; object-fit: cover; object-position: 60% 50%">
+            <span style="font-family: Jost, sans-serif; font-weight: 400; font-size: 24px">{{t.h52}}</span>
+            <span style="font-size: 16px; line-height: 1.6; color: #4A5256">{{t.h10}}</span>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid #D5D8D6">
+              <span style="font-size: 15px">{{t.h30}}</span>
+              <span style="font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: {{accent}}">{{t.sSee}}</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Airbnb-gjester -->
+  <section id="book" style="background: {{accent}}; color: #FFFFFF; padding: clamp(64px, 8vw, 112px) clamp(16px, 4vw, 48px)">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 40px">
+      <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+        <span style="font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #D3DEDF">{{t.h25}}</span>
+        <h2 style="margin: 0; font-family: Jost, sans-serif; font-weight: 300; font-size: clamp(32px, 3.6vw, 52px); line-height: 1.15">{{t.h17}}</h2>
+        <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #E6ECEC; max-width: 38rem">{{t.h6}}</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px">
+        <a href="#utstyr" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; background: #FFFFFF; color: #15191B; text-decoration: none; font-family: Jost, sans-serif; font-size: 15px; letter-spacing: 0.16em; text-transform: uppercase">{{t.h43}}</a>
+        <a href="#sommerhuset" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; border: 1px solid #FFFFFF; color: #FFFFFF; text-decoration: none; font-family: Jost, sans-serif; font-size: 15px; letter-spacing: 0.16em; text-transform: uppercase">{{t.h35}}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galleri (utvalg) -->
+  <section id="galleri" style="padding: clamp(72px, 10vw, 140px) clamp(16px, 4vw, 48px)">
+    <div style="max-width: 1344px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+      <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid #D5D8D6; padding-bottom: 16px">
+        <h2 style="margin: 0; font-family: Jost, sans-serif; font-weight: 300; font-size: clamp(30px, 3vw, 44px)">{{t.h37}}</h2>
+        <a href="/hagerstrand/bilder/" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none">{{t.h27}}</a>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px">
+        <img loading="lazy" decoding="async" src="/media/62a0f55316dfead320861dcd9fa6bea7.jpg" alt="{{t.h14}}" style="flex: 2 1 520px; min-width: 0; height: 32rem; object-fit: cover; object-position: 70% 50%">
+        <img loading="lazy" decoding="async" src="/media/3b3952e32f4ab4be1bfb052bae46e11d.jpg" alt="{{t.h18}}" style="flex: 1 1 300px; min-width: 0; height: 32rem; object-fit: cover; object-position: 50% 45%">
+      </div>
+      <a href="/hagerstrand/bilder/" style="align-self: center; display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; border: 1px solid #15191B; color: #15191B; text-decoration: none; font-family: Jost, sans-serif; font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase">{{t.h24}}</a>
+    </div>
+  </section>
+
+  <!-- Praktisk info -->
+  <section id="praktisk" style="padding: 0 clamp(16px, 4vw, 48px) clamp(72px, 10vw, 140px)">
+    <div style="max-width: 1344px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px; border-top: 1px solid #D5D8D6; padding-top: 48px">
+      <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 12px">
+        <span style="font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #5A6266">{{t.h41}}</span>
+        <span style="font-size: 17px; line-height: 1.7; white-space: pre-line">{{t.h2}}</span>
+      </div>
+      <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 12px">
+        <span style="font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #5A6266">{{t.h55}}</span>
+        <span style="font-size: 17px; line-height: 1.7; white-space: pre-line">{{t.h3}}</span>
+      </div>
+      <div id="kontakt" style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 12px">
+        <span style="font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #5A6266">{{t.h53}}</span>
+        <span style="font-size: 17px; line-height: 1.7; white-space: pre-line">{{t.h4}}</span>
+      </div>
+    </div>
+  </section>
+
+  <footer style="background: #15191B; color: #C9D0CE; padding: 48px clamp(16px, 4vw, 48px)">
+    <div style="max-width: 1344px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
+      <span style="font-family: Jost, sans-serif; font-size: 20px; letter-spacing: 0.32em; color: #F2F3F1">HAGERSTRAND</span>
+      <div style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 14px">
+        <a href="#top" style="color: #C9D0CE; text-decoration: none">{{t.h38}}</a>
+        <a href="#top" style="color: #C9D0CE; text-decoration: none">{{t.h45}}</a>
+        <a href="#kontakt" style="color: #C9D0CE; text-decoration: none">{{t.h53}}</a>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc></template>
+<script src="/js/preact.min.js"></script>
+<script src="/js/dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var lang = null;
+    try { var q = new URLSearchParams(window.location.search).get('lang'); if (q === 'de' || q === 'no' || q === 'en') lang = q; } catch (e) {}
+    if (!lang) { try { var st = window.localStorage.getItem('bv-lang'); if (st === 'de' || st === 'no' || st === 'en') lang = st; } catch (e) {} }
+    if (!lang) {
+      var nav = '';
+      try { nav = (navigator.language || '').toLowerCase(); } catch (e) {}
+      lang = (nav.indexOf('nb') === 0 || nav.indexOf('nn') === 0 || nav.indexOf('no') === 0) ? 'no' : (nav.indexOf('en') === 0 ? 'en' : 'de');
+    }
+    this.state = { menuOpen: false, scrolled: false, lang: lang, videoOn: false, videoVisible: false, wide: true };
+    this.onScroll = () => {
+      const s = (window.scrollY || 0) > 700;
+      if (s !== this.state.scrolled) this.setState({ scrolled: s });
+    };
+  }
+  setLang(l) {
+    this.setState({ lang: l });
+    try { window.localStorage.setItem('bv-lang', l); } catch (e) {}
+    try { document.documentElement.lang = (l === 'no' ? 'nb' : l); } catch (e) {}
+  }
+  componentDidMount() {
+    var self = this;
+    var wide = true;
+    try { wide = window.innerWidth >= 900; } catch (e) {}
+    if (wide !== this.state.wide) this.setState({ wide: wide });
+    var startVideo = function () {
+      setTimeout(function () {
+        var skip = false;
+        try { skip = (navigator.connection && navigator.connection.saveData) || window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+        if (!skip) self.setState({ videoOn: true });
+      }, 400);
+    };
+    try { if (document.readyState === 'complete') startVideo(); else window.addEventListener('load', startVideo, { once: true }); } catch (e) { startVideo(); }
+    try { document.documentElement.lang = (this.state.lang === 'no' ? 'nb' : this.state.lang); } catch (e) {}
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+  }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this.onScroll);
+  }
+  renderVals() {
+    var self = this;
+    var L = this.state.lang;
+    var langs = [['de', 'DE'], ['no', 'NO'], ['en', 'EN']].map(function (p) {
+      var on = p[0] === L;
+      var base = 'min-width: 44px; min-height: 40px; padding: 0 10px; cursor: pointer; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; ';
+      return {
+        label: p[1], pressed: on ? 'true' : 'false',
+        pick: function () { self.setLang(p[0]); },
+        styleDark: base + 'border: 1px solid #FFFFFF; background: ' + (on ? '#FFFFFF' : 'transparent') + '; color: ' + (on ? '#15191B' : '#FFFFFF'),
+        styleLight: base + 'border: 1px solid #15191B; background: ' + (on ? '#15191B' : 'transparent') + '; color: ' + (on ? '#FFFFFF' : '#15191B')
+      };
+    });
+    var T = {
+ "no": {
+  "h1": "Et sommerhus\nved fjorden",
+  "h2": "Garnes, like utenfor Bergen\n10 min med tog fra Bergen til Arna,\nderetter 5 min med bil",
+  "h3": "Fleksibel innsjekk og utsjekk\n– avtales på forhånd",
+  "h4": "[Navn]\n[Telefon] · [E-post]",
+  "h5": "Hagerstrand ligger på Garnes, like utenfor Bergen. Nede ved sjøen har huset egen båtplass og naust, og fra plenen ser du over fjorden til Osterøy. Huset har fire soverom og plass til åtte–ni personer.",
+  "h6": "Overnattingen kan du bestille hos oss eller via Airbnb. Utstyret leier og betaler du her, med kort, Apple Pay eller Google Pay.",
+  "h7": "Sommerhus på Garnes med 4 soverom og 8–9 sengeplasser. Båtplass, naust og badstue ved sjøen.",
+  "h8": "Rorbu ved sjøen med 4 soverom og 10 sengeplasser. Boblebad på terrassen og båter til leie.",
+  "h9": "Et usjenert sommerhus rett ved fjorden, omgitt av skog, med sjøen like nedenfor plenen.",
+  "h10": "Vedfyrt badstue ved sjøkanten, med glassvegg mot fjorden. [Antall personer]",
+  "h11": "Med båtplass og naust, kajakk og badstue, og utsikt over til Osterøy.",
+  "h12": "Vedovnen i badstuen en vinterkveld, med lysene over fjorden i vinduet",
+  "h13": "Morgentåke over fjorden sett fra plenen ved sommerhuset",
+  "h14": "Sommerhuset med lys i vinduene en stjerneklar kveld",
+  "h15": "Sommerhuset med glasshage og utsikt mot fjorden",
+  "h16": "Rorbua i Bøvågen med boblebad på terrassen",
+  "h17": "Book båt, kajakk og badstue direkte her",
+  "h18": "Solnedgang over fjorden sett fra brygga",
+  "h19": "Dronefilm av Hagerstrand og fjorden",
+  "h20": "Båten på fjorden foran sommerhuset",
+  "h21": "[Båttype, motor, antall personer]",
+  "h22": "To kajakker med ror og lite oppbevaringsrom, redningsvest følger med – en nydelig måte å se fjorden på.",
+  "h23": "Garnes · 15 minutter fra Bergen",
+  "h24": "Se bildene fra Hagerstrand",
+  "h25": "Har du booket via Airbnb?",
+  "h26": "Book og betal på nett",
+  "h27": "Alle bilder og film →",
+  "h28": "To steder ved sjøen",
+  "h29": "500 kr per dag",
+  "h30": "500 kr per opphold",
+  "h31": "Båtplass og naust",
+  "h32": "15 min fra Bergen",
+  "h33": "Morgen på fjorden",
+  "h34": "8–9 sengeplasser",
+  "h35": "Book overnatting",
+  "h36": "[Bilde: kajakk]",
+  "h37": "Fra Hagerstrand",
+  "h38": "Vilkår for leie",
+  "h39": "Bilder og film",
+  "h40": "Praktisk info",
+  "h41": "Beliggenhet",
+  "h42": "Bo hos oss",
+  "h43": "Lei utstyr",
+  "h44": "Reserver →",
+  "h45": "Personvern",
+  "h46": "Åpne meny",
+  "h47": "Hovedmeny",
+  "h48": "Lukk meny",
+  "h49": "Velkommen",
+  "h50": "4 soverom",
+  "h51": "Se mer →",
+  "h52": "Badstue",
+  "h53": "Kontakt",
+  "h54": "Utforsk",
+  "h55": "Ankomst",
+  "h56": "Kajakk",
+  "h57": "Meny",
+  "h58": "Book",
+  "h59": "Lukk",
+  "h60": "Båt",
+  "h61": "Mer",
+  "prEyebrow": "Priser",
+  "prTitle": "Leie og tillegg",
+  "pr1": "Leie av båt",
+  "pr1v": "500 kr per dag",
+  "pr2": "Leie av kajakk",
+  "pr2v": "75 kr per kajakk per dag",
+  "pr3": "Badstue",
+  "pr3v": "500 kr per opphold",
+  "pr4": "Vedsekk",
+  "pr4v": "150 kr per sekk",
+  "pr5": "Leie av sengetøy",
+  "pr5v": "300 kr per sett",
+  "pr6": "Utvask",
+  "pr6v": "1 500 kr",
+  "pr7": "Strøm (etter forbruk)",
+  "pr7v": "2 kr per kWh",
+  "prNote": "Alle priser er i norske kroner.",
+  "prOrder": "Bestill og betal",
+  "navGuest": "Gjesteinfo",
+  "navPhotos": "Bilder",
+  "kVid": "Film: kajakk på speilblank fjord",
+  "kSee": "Se bilder og film →",
+  "sSee": "Se bilder →"
+ },
+ "de": {
+  "h1": "Ein Sommerhaus\nam Fjord",
+  "h2": "Garnes, direkt bei Bergen\n10 Min. mit dem Zug von Bergen nach Arna,\ndann 5 Min. mit dem Auto",
+  "h3": "Flexibler Check-in und Check-out\n– nach Absprache",
+  "h4": "[Name]\n[Telefon] · [E-Mail]",
+  "h5": "Hagerstrand liegt in Garnes, direkt vor den Toren Bergens. Unten am Wasser hat das Haus einen eigenen Bootsplatz und ein Bootshaus, und vom Rasen blicken Sie über den Fjord nach Osterøy. Das Haus hat vier Schlafzimmer und Platz für acht bis neun Personen.",
+  "h6": "Die Unterkunft können Sie bei uns oder über Airbnb buchen. Die Ausrüstung mieten und bezahlen Sie hier – mit Karte, Apple Pay oder Google Pay.",
+  "h7": "Sommerhaus in Garnes mit 4 Schlafzimmern und 8–9 Schlafplätzen. Bootsplatz, Bootshaus und Sauna am Wasser.",
+  "h8": "Rorbu am Meer mit 4 Schlafzimmern und 10 Schlafplätzen. Whirlpool auf der Terrasse und Mietboote.",
+  "h9": "Ein ungestörtes Sommerhaus direkt am Fjord, umgeben von Wald, mit dem Meer gleich unterhalb des Rasens.",
+  "h10": "Holzbefeuerte Sauna am Ufer mit Glaswand zum Fjord. [Personenzahl]",
+  "h11": "Mit Bootsplatz und Bootshaus, Kajak und Sauna – und Blick hinüber nach Osterøy.",
+  "h12": "Der Holzofen der Sauna an einem Winterabend, mit den Lichtern über dem Fjord im Fenster",
+  "h13": "Morgennebel über dem Fjord, vom Rasen des Sommerhauses aus",
+  "h14": "Das Sommerhaus mit Licht in den Fenstern an einem sternklaren Abend",
+  "h15": "Das Sommerhaus mit Wintergarten und Blick auf den Fjord",
+  "h16": "Kvalheim Sjøbod in Bøvågen mit Whirlpool auf der Terrasse",
+  "h17": "Boot, Kajak und Sauna direkt hier buchen",
+  "h18": "Sonnenuntergang über dem Fjord, vom Steg aus",
+  "h19": "Drohnenfilm von Hagerstrand und dem Fjord",
+  "h20": "Das Boot auf dem Fjord vor dem Sommerhaus",
+  "h21": "[Bootstyp, Motor, Personenzahl]",
+  "h22": "Zwei Kajaks mit Steuer und kleinem Staufach, Schwimmweste inklusive – die schönste Art, den Fjord zu erleben.",
+  "h23": "Garnes · 15 Minuten von Bergen",
+  "h24": "Bilder aus Hagerstrand ansehen",
+  "h25": "Über Airbnb gebucht?",
+  "h26": "Online buchen und bezahlen",
+  "h27": "Alle Bilder und Filme →",
+  "h28": "Zwei Orte am Meer",
+  "h29": "500 NOK pro Tag",
+  "h30": "500 NOK pro Aufenthalt",
+  "h31": "Bootsplatz und Bootshaus",
+  "h32": "15 Min. von Bergen",
+  "h33": "Morgen am Fjord",
+  "h34": "8–9 Schlafplätze",
+  "h35": "Unterkunft buchen",
+  "h36": "[Bild: Kajak]",
+  "h37": "Aus Hagerstrand",
+  "h38": "Mietbedingungen",
+  "h39": "Bilder und Filme",
+  "h40": "Praktische Infos",
+  "h41": "Lage",
+  "h42": "Unterkünfte",
+  "h43": "Ausrüstung mieten",
+  "h44": "Reservieren →",
+  "h45": "Datenschutz",
+  "h46": "Menü öffnen",
+  "h47": "Hauptmenü",
+  "h48": "Menü schließen",
+  "h49": "Willkommen",
+  "h50": "4 Schlafzimmer",
+  "h51": "Mehr sehen →",
+  "h52": "Sauna",
+  "h53": "Kontakt",
+  "h54": "Entdecken",
+  "h55": "Anreise",
+  "h56": "Kajak",
+  "h57": "Menü",
+  "h58": "Buchen",
+  "h59": "Schließen",
+  "h60": "Boot",
+  "h61": "Mehr",
+  "prEyebrow": "Preise",
+  "prTitle": "Mieten & Extras",
+  "pr1": "Bootsmiete",
+  "pr1v": "500 NOK pro Tag",
+  "pr2": "Kajakmiete",
+  "pr2v": "75 NOK pro Kajak und Tag",
+  "pr3": "Sauna",
+  "pr3v": "500 NOK pro Aufenthalt",
+  "pr4": "Brennholz",
+  "pr4v": "150 NOK pro Sack",
+  "pr5": "Bettwäsche (Miete)",
+  "pr5v": "300 NOK pro Set",
+  "pr6": "Endreinigung",
+  "pr6v": "1.500 NOK",
+  "pr7": "Strom (nach Verbrauch)",
+  "pr7v": "2 NOK pro kWh",
+  "prNote": "Alle Preise in norwegischen Kronen (NOK).",
+  "prOrder": "Bestellen & bezahlen",
+  "navGuest": "Gästeinfo",
+  "navPhotos": "Bilder",
+  "kVid": "Film: Kajak auf dem spiegelglatten Fjord",
+  "kSee": "Bilder und Film ansehen →",
+  "sSee": "Bilder ansehen →"
+ },
+ "en": {
+  "h1": "A summer house\non the fjord",
+  "h2": "Garnes, just outside Bergen\n10 min by train from Bergen to Arna,\nthen 5 min by car",
+  "h3": "Flexible check-in and check-out\n– by arrangement",
+  "h4": "[Name]\n[Phone] · [Email]",
+  "h5": "Hagerstrand is in Garnes, just outside Bergen. Down by the water the house has its own boat berth and boathouse, and from the lawn you look across the fjord to Osterøy. The house has four bedrooms and room for eight to nine people.",
+  "h6": "You can book the stay with us or via Airbnb. Rent and pay for the equipment here – by card, Apple Pay or Google Pay.",
+  "h7": "Summer house in Garnes with 4 bedrooms and 8–9 beds. Boat berth, boathouse and sauna by the water.",
+  "h8": "Rorbu by the sea with 4 bedrooms and 10 beds. Hot tub on the terrace and boats for rent.",
+  "h9": "A secluded summer house right on the fjord, surrounded by forest, with the sea just below the lawn.",
+  "h10": "Wood-fired sauna at the water’s edge with a glass wall facing the fjord. [Number of people]",
+  "h11": "With a boat berth and boathouse, kayak and sauna, and views across to Osterøy.",
+  "h12": "The wood stove in the sauna on a winter evening, with lights across the fjord in the window",
+  "h13": "Morning mist over the fjord seen from the lawn of the summer house",
+  "h14": "The summer house with lit windows on a starry evening",
+  "h15": "The summer house with conservatory and fjord view",
+  "h16": "Kvalheim Sjøbod in Bøvågen with hot tub on the terrace",
+  "h17": "Book boat, kayak and sauna right here",
+  "h18": "Sunset over the fjord seen from the jetty",
+  "h19": "Drone film of Hagerstrand and the fjord",
+  "h20": "The boat on the fjord in front of the summer house",
+  "h21": "[Boat type, engine, number of people]",
+  "h22": "Two kayaks with rudder and a small storage hatch, life jacket included – a lovely way to see the fjord.",
+  "h23": "Garnes · 15 minutes from Bergen",
+  "h24": "See the photos from Hagerstrand",
+  "h25": "Booked via Airbnb?",
+  "h26": "Book and pay online",
+  "h27": "All photos and film →",
+  "h28": "Two places by the sea",
+  "h29": "NOK 500 per day",
+  "h30": "NOK 500 per stay",
+  "h31": "Boat berth and boathouse",
+  "h32": "15 min from Bergen",
+  "h33": "Morning on the fjord",
+  "h34": "8–9 beds",
+  "h35": "Book your stay",
+  "h36": "[Photo: kayak]",
+  "h37": "From Hagerstrand",
+  "h38": "Rental terms",
+  "h39": "Photos and film",
+  "h40": "Practical info",
+  "h41": "Location",
+  "h42": "Stay with us",
+  "h43": "Rent equipment",
+  "h44": "Reserve →",
+  "h45": "Privacy",
+  "h46": "Open menu",
+  "h47": "Main menu",
+  "h48": "Close menu",
+  "h49": "Welcome",
+  "h50": "4 bedrooms",
+  "h51": "See more →",
+  "h52": "Sauna",
+  "h53": "Contact",
+  "h54": "Explore",
+  "h55": "Arrival",
+  "h56": "Kayak",
+  "h57": "Menu",
+  "h58": "Book",
+  "h59": "Close",
+  "h60": "Boat",
+  "h61": "More",
+  "prEyebrow": "Prices",
+  "prTitle": "Rentals & extras",
+  "pr1": "Boat rental",
+  "pr1v": "NOK 500 per day",
+  "pr2": "Kayak rental",
+  "pr2v": "NOK 75 per kayak per day",
+  "pr3": "Sauna",
+  "pr3v": "NOK 500 per stay",
+  "pr4": "Firewood",
+  "pr4v": "NOK 150 per bag",
+  "pr5": "Bed linen rental",
+  "pr5v": "NOK 300 per set",
+  "pr6": "Final cleaning",
+  "pr6v": "NOK 1,500",
+  "pr7": "Electricity (by usage)",
+  "pr7v": "NOK 2 per kWh",
+  "prNote": "All prices in Norwegian kroner (NOK).",
+  "prOrder": "Order & pay",
+  "navGuest": "Guest info",
+  "navPhotos": "Photos",
+  "kVid": "Film: kayak on the mirror-calm fjord",
+  "kSee": "See photos and film →",
+  "sSee": "See photos →"
+ }
+};
+    var wideScreen = this.state.wide;
+    return {
+      heroStill: '/media/dc4fa0fc802706c30cc1252e71861b13.jpg',
+      videoSrc: '/media/2937c247e32c4736ba52831cacf3271e.mp4',
+      videoOn: this.state.videoOn,
+      videoPlaying: function () { if (!self.state.videoVisible) self.setState({ videoVisible: true }); },
+      videoStyle: 'position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transition: opacity 1.2s ease; opacity: ' + (this.state.videoVisible ? '1' : '0'),
+      t: T[L],
+      langs: langs,
+      accent: this.props.accent ?? '#1F3B40',
+      menuOpen: this.state.menuOpen,
+      scrolled: this.state.scrolled,
+      openMenu: () => this.setState({ menuOpen: true }),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      markPlace: function () { try { window.localStorage.setItem('bv-sted', 'hag'); } catch (e) {} },
+      orderClick: () => { try { window.localStorage.setItem('bv-sted', 'hag'); } catch (e) {} this.setState({ menuOpen: false }); }
+    };
+  }
+}
+DCLite.mount(Component, {});
+</script>
+</body>
+</html>

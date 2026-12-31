@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gästeinformation – Kvalheim Sjøbod, Bøvågen</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2F3F1}
+a{color:#1F3B40}a:hover{color:#15191B}
+html{scroll-behavior:smooth}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="dc-tpl"><x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2F3F1}
+a{color:#1F3B40}a:hover{color:#15191B}
+html{scroll-behavior:smooth}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #15191B; background: #F2F3F1; min-width: 0">
+  <div style="max-width: 680px; margin: 0 auto; background: #F2F3F1">
+
+    <!-- Kopf -->
+    <header style="position: relative; height: 15rem; overflow: hidden; background: #1E3A52; color: #FFFFFF; display: flex; flex-direction: column">
+      <img src="/media/a99f9cd6c4e7817775765cce763767a3.jpg" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%">
+      <div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(12,18,20,0.42)"></div>
+      <div style="position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px">
+        <span style="font-family: Jost, sans-serif; font-size: 14px; letter-spacing: 0.16em">KVALHEIM SJØBOD</span>
+        <div role="group" aria-label="Sprache / Språk / Language" style="display: flex; gap: 6px">
+          <sc-for list="{{langs}}" as="l" hint-placeholder-count="3">
+            <button onClick="{{l.pick}}" aria-pressed="{{l.pressed}}" style="{{l.style}}">{{l.label}}</button>
+          </sc-for>
+        </div>
+      </div>
+      <div style="position: relative; z-index: 2; margin-top: auto; padding: 0 16px 18px; display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #E3E7E6">Kvalheim Sjøbod · Bøvågen</span>
+        <h1 style="margin: 0; font-family: Jost, sans-serif; font-weight: 300; font-size: 36px; line-height: 1.1">{{ui.title}}</h1>
+      </div>
+    </header>
+
+    <!-- Notfall -->
+    <section aria-labelledby="notfall-h" style="background: #FFFFFF; border-bottom: 1px solid #D5D8D6; padding: 18px 16px 20px; display: flex; flex-direction: column; gap: 14px">
+      <h2 id="notfall-h" style="margin: 0; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #9B2C1F">{{ui.emergency}}</h2>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+        <sc-for list="{{emergency}}" as="e" hint-placeholder-count="4">
+          <a href="{{e.href}}" style="display: flex; flex-direction: column; justify-content: center; min-height: 64px; padding: 10px 12px; background: #FBEDEA; color: #15191B; text-decoration: none; border: 1px solid #F0CFC8">
+            <span style="font-family: Jost, sans-serif; font-weight: 500; font-size: 24px; line-height: 1.1; color: #9B2C1F">{{e.num}}</span>
+            <span style="font-size: 13px; line-height: 1.3; color: #4A3430">{{e.label}}</span>
+          </a>
+        </sc-for>
+      </div>
+      <a href="tel:+4791502016" style="display: flex; flex-direction: column; gap: 2px; min-height: 56px; justify-content: center; padding: 10px 12px; background: #F2F3F1; color: #15191B; text-decoration: none; border: 1px solid #D5D8D6">
+        <span style="font-size: 15px; font-weight: 600">{{ui.rescue}} · +47 915 02 016</span>
+        <span style="font-size: 13px; color: #4A5256">{{ui.member}} 1286377</span>
+      </a>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #5A6266">{{ui.contacts}}</span>
+        <sc-for list="{{contacts}}" as="c" hint-placeholder-count="4">
+          <a href="{{c.href}}" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; padding: 0 2px; border-bottom: 1px solid #E6E8E6; color: #15191B; text-decoration: none">
+            <span style="font-size: 16px">{{c.name}}</span>
+            <span style="font-size: 16px; font-weight: 500; color: #1F3B40; white-space: nowrap">{{c.phone}}</span>
+          </a>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 2px; font-size: 14px; line-height: 1.5; color: #4A5256">
+        <span><strong style="color: #15191B">{{ui.address}}:</strong> Marøyvegen 152, Alver – Kvalheim Fritid, Bøvågen</span>
+        <span><strong style="color: #15191B">{{ui.position}}:</strong> 60°41′42″ N · 4°54′43″ E</span>
+      </div>
+    </section>
+
+    <!-- Schnellnavigation -->
+    <nav aria-label="{{ui.contents}}" style="padding: 16px 16px 6px; display: flex; flex-wrap: wrap; gap: 8px">
+      <sc-for list="{{sections}}" as="s" hint-placeholder-count="8">
+        <a href="{{s.anchor}}" onClick="{{s.jump}}" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; background: #FFFFFF; border: 1px solid #D5D8D6; border-radius: 999px; color: #15191B; text-decoration: none; font-size: 14px">{{s.short}}</a>
+      </sc-for>
+    </nav>
+
+    <!-- Abschnitte -->
+    <div style="padding: 10px 0 8px; display: flex; flex-direction: column">
+      <sc-for list="{{sections}}" as="s" hint-placeholder-count="8">
+        <section id="{{s.id}}" style="background: #FFFFFF; border-top: 1px solid #D5D8D6">
+          <h2 style="margin: 0">
+            <button onClick="{{s.toggle}}" aria-expanded="{{s.expanded}}" aria-controls="{{s.panelId}}" style="width: 100%; min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; background: none; border: 0; cursor: pointer; text-align: left; color: #15191B; font-family: Jost, sans-serif; font-weight: 400; font-size: 21px">
+              <span>{{s.title}}</span>
+              <span style="display: flex; align-items: center; gap: 10px">
+                <sc-if value="{{s.hasProgress}}" hint-placeholder-val="{{ false }}">
+                  <span style="font-family: Inter, sans-serif; font-size: 13px; color: #4A5256; white-space: nowrap">{{s.progress}}</span>
+                </sc-if>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" style="{{s.chevron}}"><polyline points="3,6 8,11 13,6"></polyline></svg>
+              </span>
+            </button>
+          </h2>
+          <sc-if value="{{s.open}}" hint-placeholder-val="{{ false }}">
+            <div id="{{s.panelId}}" style="padding: 2px 16px 22px; display: flex; flex-direction: column; gap: 14px">
+              <sc-for list="{{s.blocks}}" as="b" hint-placeholder-count="3">
+                <div style="display: flex; flex-direction: column; gap: 8px">
+                  <sc-if value="{{b.isH}}" hint-placeholder-val="{{ false }}">
+                    <h3 style="margin: 8px 0 0; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #5A6266">{{b.text}}</h3>
+                  </sc-if>
+                  <sc-if value="{{b.isP}}" hint-placeholder-val="{{ true }}">
+                    <p style="margin: 0; font-size: 16px; line-height: 1.6">{{b.text}}</p>
+                  </sc-if>
+                  <sc-if value="{{b.isWarn}}" hint-placeholder-val="{{ false }}">
+                    <p style="margin: 0; padding: 12px 14px; background: #FFF4E0; border: 1px solid #F0D9A8; font-size: 15px; line-height: 1.55; color: #3D2E0A">{{b.text}}</p>
+                  </sc-if>
+                  <sc-if value="{{b.isList}}" hint-placeholder-val="{{ false }}">
+                    <ul style="margin: 0; padding: 0 0 0 20px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.55">
+                      <sc-for list="{{b.items}}" as="it" hint-placeholder-count="3">
+                        <li>{{it.text}}</li>
+                      </sc-for>
+                    </ul>
+                  </sc-if>
+                  <sc-if value="{{b.isSteps}}" hint-placeholder-val="{{ false }}">
+                    <ol style="margin: 0; padding: 0 0 0 24px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.55">
+                      <sc-for list="{{b.items}}" as="it" hint-placeholder-count="3">
+                        <li>{{it.text}}</li>
+                      </sc-for>
+                    </ol>
+                  </sc-if>
+                  <sc-if value="{{b.isCheck}}" hint-placeholder-val="{{ false }}">
+                    <div style="display: flex; flex-direction: column; border: 1px solid #E1E4E2">
+                      <sc-for list="{{b.items}}" as="it" hint-placeholder-count="4">
+                        <label style="{{it.rowStyle}}">
+                          <input type="checkbox" checked="{{it.done}}" onChange="{{it.toggle}}" style="flex: 0 0 auto; width: 22px; height: 22px; margin: 2px 0 0; accent-color: #1F3B40">
+                          <span style="{{it.textStyle}}">{{it.text}}</span>
+                        </label>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{b.isImg}}" hint-placeholder-val="{{ false }}">
+                    <figure style="margin: 0; display: flex; flex-direction: column; gap: 6px">
+                      <img loading="lazy" decoding="async" src="{{b.src}}" alt="{{b.alt}}" style="width: 100%; height: auto; display: block; border: 1px solid #E1E4E2">
+                      <figcaption style="font-size: 13px; line-height: 1.4; color: #4A5256">{{b.alt}}</figcaption>
+                    </figure>
+                  </sc-if>
+                  <sc-if value="{{b.isLinks}}" hint-placeholder-val="{{ false }}">
+                    <div style="display: flex; flex-wrap: wrap; gap: 8px">
+                      <sc-for list="{{b.items}}" as="it" hint-placeholder-count="2">
+                        <a href="{{it.href}}" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: #1F3B40; color: #FFFFFF; text-decoration: none; font-size: 15px">{{it.text}} ↗</a>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-for>
+              <sc-if value="{{s.hasProgress}}" hint-placeholder-val="{{ false }}">
+                <button onClick="{{s.reset}}" style="align-self: flex-start; min-height: 44px; padding: 0 16px; background: none; border: 1px solid #B8BEBB; color: #15191B; font-size: 14px; cursor: pointer">{{ui.reset}}</button>
+              </sc-if>
+            </div>
+          </sc-if>
+        </section>
+      </sc-for>
+    </div>
+
+    <footer style="padding: 24px 16px 40px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.5; color: #4A5256; border-top: 1px solid #D5D8D6">
+      <span>{{ui.footer}}</span>
+      <a href="/bestill/?sted=kvalheim" onClick="{{markPlace}}" style="display: flex; align-items: center; justify-content: center; min-height: 52px; margin: 4px 0 6px; background: #1F3B40; color: #FFFFFF; text-decoration: none; font-family: Jost, sans-serif; font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase">{{ui.order}}</a>
+      <a href="/kvalheim/" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; color: #1F3B40">{{ui.website}}</a>
+    </footer>
+  </div>
+</div>
+</x-dc></template>
+<script src="/js/preact.min.js"></script>
+<script src="/js/dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var saved = {};
+    try { saved = JSON.parse(window.localStorage.getItem('bv-gaesteinfo') || '{}') || {}; } catch (e) { saved = {}; }
+    var shared = null;
+    try { shared = window.localStorage.getItem('bv-lang'); } catch (e) {}
+    var lang = (shared === 'de' || shared === 'no' || shared === 'en') ? shared : (saved.lang || 'de');
+    try {
+      var q = new URLSearchParams(window.location.search).get('lang');
+      if (q === 'de' || q === 'no' || q === 'en') lang = q;
+    } catch (e) {}
+    this.state = { lang: lang, open: {}, checks: saved.checks || {} };
+  }
+
+  save(next) {
+    try { window.localStorage.setItem('bv-gaesteinfo', JSON.stringify({ lang: next.lang, checks: next.checks })); } catch (e) {}
+  }
+
+  setLang(l) {
+    this.setState({ lang: l });
+    this.save({ lang: l, checks: this.state.checks });
+    try { window.localStorage.setItem('bv-lang', l); } catch (e) {}
+  }
+
+  toggleCheck(key) {
+    var checks = Object.assign({}, this.state.checks);
+    checks[key] = !checks[key];
+    this.setState({ checks: checks });
+    this.save({ lang: this.state.lang, checks: checks });
+  }
+
+  resetSection(sid) {
+    var checks = Object.assign({}, this.state.checks);
+    Object.keys(checks).forEach(function (k) { if (k.indexOf(sid + ':') === 0) delete checks[k]; });
+    this.setState({ checks: checks });
+    this.save({ lang: this.state.lang, checks: checks });
+  }
+
+  toggleOpen(sid) {
+    var open = Object.assign({}, this.state.open);
+    open[sid] = !open[sid];
+    this.setState({ open: open });
+  }
+
+  openOnly(sid) {
+    var open = Object.assign({}, this.state.open);
+    open[sid] = true;
+    this.setState({ open: open });
+  }
+
+  renderVals() {
+    var self = this;
+    var L = this.state.lang;
+    var UI = {
+      de: { order: 'Boot, Bettwäsche & mehr bestellen', title: 'Gästeinformation', emergency: 'Notfall', rescue: 'Redningsselskapet – Hilfe auf See', member: 'Mitgliedsnummer', contacts: 'Ihre Gastgeber', address: 'Adresse', position: 'Position', contents: 'Inhalt', reset: 'Checkliste zurücksetzen', footer: 'Fragen oder Verbesserungsvorschläge? Rufen Sie uns gerne an – wir helfen so gut wir können. Wir wünschen Ihnen einen schönen Aufenthalt!', website: 'Zur Website von Kvalheim Sjøbod', police: 'Polizei', ambulance: 'Notarzt', fire: 'Feuerwehr', sea: 'Seenot (Küstenfunk)', of: 'von' },
+      no: { order: 'Bestill båt, sengetøy m.m.', title: 'Gjesteinformasjon', emergency: 'Nødnumre', rescue: 'Redningsselskapet – assistanse på sjøen', member: 'Medlemsnummer', contacts: 'Vertskap', address: 'Adresse', position: 'Posisjon', contents: 'Innhold', reset: 'Nullstill sjekklisten', footer: 'Spørsmål eller forslag til forbedringer? Ring oss gjerne – vi hjelper så godt vi kan. Vi ønsker dere et fint opphold!', website: 'Til nettsiden for Kvalheim Sjøbod', police: 'Politi', ambulance: 'Ambulanse', fire: 'Brann', sea: 'Nød på sjøen (Kystradio)', of: 'av' },
+      en: { order: 'Order boat, bed linen & more', title: 'Guest information', emergency: 'Emergency', rescue: 'Redningsselskapet – assistance at sea', member: 'Membership number', contacts: 'Your hosts', address: 'Address', position: 'Position', contents: 'Contents', reset: 'Reset checklist', footer: 'Questions or suggestions? Please call us – we are happy to help. We wish you a wonderful stay!', website: 'Go to the Kvalheim Sjøbod website', police: 'Police', ambulance: 'Ambulance', fire: 'Fire', sea: 'Distress at sea (Coastal Radio)', of: 'of' }
+    };
+    var ui = UI[L];
+
+    var S = [
+      { id: 'haus', t: { de: 'Willkommen & Haus', no: 'Velkommen og huset', en: 'Welcome & the house' }, s: { de: 'Haus', no: 'Huset', en: 'House' }, blocks: [
+        { k: 'p',
+          de: 'Herzlich willkommen in Kvalheim auf Radøy! Bitte behandeln Sie Haus und Ausrüstung pfleglich. Sie finden das Haus sauber vor und hinterlassen es bei der Abreise ebenso sauber – sonst müssen wir die Endreinigung in Rechnung stellen.',
+          no: 'Hjertelig velkommen til Kvalheim på Radøy! Vær forsiktig med huset og utstyret. Dere finner huset rent ved ankomst og skal levere det like rent ved avreise – ellers må vi fakturere for utvask.',
+          en: 'A warm welcome to Kvalheim on Radøy! Please treat the house and equipment with care. You will find the house clean on arrival and must leave it equally clean – otherwise we will have to charge for the final cleaning.' },
+        { k: 'list',
+          de: ['WLAN: Hus12 – das Passwort steht in der Infomappe im Haus.', 'Strom wird separat abgerechnet: Der Zähler wird bei Ankunft und Abreise abgelesen.', 'Kamin: nur Holz verbrennen. Verlassen Sie nie das Haus, solange Feuer brennt.', 'Bettwäsche und Handtücher können gemietet werden – bitte vorher fragen und nicht ohne Absprache benutzen.', 'Gefriertruhe: höchstens 15 kg pro Tag einfrieren. Bei großen Mengen vorher die Schnellgefrier-Taste (unten) drücken.', 'Spül- und Waschmaschine: nur Mittel für Maschinen verwenden. Waschmaschine und Trockner nur für Kleidung; Flusensieb nach jeder Nutzung leeren.', 'Keine Straßenschuhe oder Stiefel im Haus.', 'Rauchen im Haus ist verboten.', 'Nachtruhe von 23:00 bis 07:00 Uhr.', 'Brandschutz: Feuerlöscher, Herdwächter und Brandmelder sind vorhanden. Offenes Feuer ist verboten. Beim Grillen vorsichtig sein, nie bei starkem Wind grillen, danach Kohle entleeren und Grill reinigen.', 'Wildtiere nicht füttern. Auf dem Gelände nur Schrittgeschwindigkeit – hier sind Kinder und Tiere.', 'Ausrüstung für Bootswäsche, Schlachtraum und Westen finden Sie in den zwei Schränken an der Außenwand bei der Küche.', 'Jedermannsrecht: Bitte keine Felder oder frisch bepflanzten Flächen betreten.', 'Nutzung von Anlage, Parkplatz und Touren auf eigene Gefahr. Für Wertsachen übernehmen wir keine Haftung.'],
+          no: ['Wi-Fi: Hus12 – passordet står i infomappen i huset.', 'Strøm faktureres separat: Måleren leses av ved ankomst og avreise.', 'Peis: Brenn kun ved. Forlat aldri huset mens det brenner i peisen.', 'Sengetøy og håndklær kan leies – spør oss på forhånd, og ikke bruk det uten avtale.', 'Fryseboks: Frys inn maks 15 kg per døgn. Ved store mengder: trykk på hurtigfrys-knappen (nede ved gulvet) først.', 'Oppvask- og vaskemaskin: Bruk kun maskinmiddel. Vaskemaskin og tørketrommel er kun for klær; tøm lofilteret etter hver bruk.', 'Ikke bruk utesko eller støvler inne.', 'Røyking inne er forbudt.', 'Nattero mellom kl. 23:00 og 07:00.', 'Brannsikkerhet: Brannslukker, komfyrvakt og brannalarm finnes. Åpen ild er forbudt. Vær forsiktig ved grilling, aldri i sterk vind, og tøm og rengjør grillen etterpå.', 'Ikke mat ville dyr. Kjør i gangfart på området – her er det barn og dyr.', 'Utstyr til båtvask, sløyerom og vester ligger i de to skapene på ytterveggen ved kjøkkenet.', 'Allemannsretten: Ikke gå på jorder eller nyplantede områder.', 'Bruk av anlegg, parkering og turer skjer på eget ansvar. Vi tar ikke ansvar for verdisaker.'],
+          en: ['Wi-Fi: Hus12 – the password is in the information folder in the house.', 'Electricity is charged separately: the meter is read on arrival and departure.', 'Fireplace: burn wood only. Never leave the house while the fire is burning.', 'Bed linen and towels can be rented – please ask us beforehand and do not use them without agreement.', 'Chest freezer: freeze no more than 15 kg per day. For large amounts, press the quick-freeze button (near the floor) first.', 'Dishwasher and washing machine: use machine detergent only. Washer and dryer are for clothes only; empty the dryer lint filter after each use.', 'No outdoor shoes or boots inside.', 'Smoking inside is not allowed.', 'Quiet hours from 23:00 to 07:00.', 'Fire safety: fire extinguisher, stove guard and fire alarm are installed. Open fires are not allowed. Take care when barbecuing, never in strong wind, and empty and clean the grill afterwards.', 'Do not feed wild animals. Drive at walking pace on the site – there are children and animals.', 'Equipment for boat washing, the gutting room and life jackets is in the two cupboards on the outside wall by the kitchen.', 'Right to roam: please do not walk on fields or newly planted areas.', 'Use of the facilities, parking and trips is at your own risk. We accept no liability for valuables.'] }
+      ] },
+
+      { id: 'spa', t: { de: 'Whirlpool & Sauna', no: 'Boblebad og badstue', en: 'Hot tub & sauna' }, s: { de: 'Whirlpool', no: 'Boblebad', en: 'Hot tub' }, blocks: [
+        { k: 'h', de: 'Whirlpool', no: 'Boblebad', en: 'Hot tub' },
+        { k: 'list',
+          de: ['Der Whirlpool ist bei Ankunft ausgeschaltet. Sagen Sie Bescheid, dann schalten wir ihn ein (ca. 18–20 Stunden Vorlauf).', 'Vor dem Baden immer duschen.', 'Keine Glasprodukte – bitte Plastikbecher verwenden.', 'Nach Alkoholkonsum wird vom Baden abgeraten.', 'Bei Herzproblemen höchstens 20 Minuten baden.', 'Gegen Bakterien: nach jedem Bad und einmal täglich 1 Esslöffel SPA-SHOCK zugeben.', 'Bei Bedarf Wasser nachfüllen – die Düsen müssen unter Wasser sein.', 'Nicht auf die Abdeckung klettern, sich darauflegen oder Dinge abstellen – sie bricht.', 'Wenn Sie den Whirlpool nicht mehr nutzen, sagen Sie Bescheid, damit wir ihn ausschalten (Strom).'],
+          no: ['Boblebadet er avslått ved ankomst. Gi beskjed, så slår vi det på (ca. 18–20 timer før det er klart).', 'Dusj alltid før bruk.', 'Ingen glass – bruk plastglass.', 'Det frarådes å bade etter alkoholinntak.', 'Ved hjerteproblemer: maks 20 minutter.', 'Mot bakterier: Tilsett 1 spiseskje SPA-SHOCK etter hvert bad og én gang daglig.', 'Etterfyll vann ved behov – dysene må være dekket.', 'Ikke klatre, ligg eller sett ting på lokket – det knekker.', 'Gi beskjed når dere ikke skal bruke boblebadet mer, så slår vi det av (strøm).'],
+          en: ['The hot tub is switched off on arrival. Let us know and we will turn it on (about 18–20 hours to heat up).', 'Always shower before use.', 'No glass – please use plastic cups.', 'Bathing after drinking alcohol is not recommended.', 'With heart problems: 20 minutes at most.', 'Against bacteria: add 1 tablespoon of SPA-SHOCK after each bath and once a day.', 'Top up water if needed – the jets must be covered.', 'Do not climb, lie or place anything on the cover – it will break.', 'Let us know when you no longer need the hot tub so we can switch it off (electricity).'] },
+        { k: 'h', de: 'Sauna', no: 'Badstue', en: 'Sauna' },
+        { k: 'list',
+          de: ['Vor der Nutzung immer duschen.', 'Keine Glasprodukte in der Sauna.', 'Nach Alkoholkonsum wird von der Sauna abgeraten.'],
+          no: ['Dusj alltid før bruk.', 'Ingen glass i badstuen.', 'Det frarådes å bruke badstuen etter alkoholinntak.'],
+          en: ['Always shower before use.', 'No glass in the sauna.', 'Using the sauna after drinking alcohol is not recommended.'] }
+      ] },
+
+      { id: 'praktisch', t: { de: 'Müll, Parken & Einkaufen', no: 'Avfall, parkering og butikker', en: 'Waste, parking & shops' }, s: { de: 'Müll & Parken', no: 'Avfall og parkering', en: 'Waste & parking' }, blocks: [
+        { k: 'h', de: 'Müll', no: 'Avfall', en: 'Waste' },
+        { k: 'list',
+          de: ['Müll wird in drei Beuteln sortiert.', 'Glas und Metall: oben am Parkplatz abgeben.', 'Papier, Pappe und sauberes Plastik: blauer Container am Parkplatz.', 'Restmüll: im dritten Beutel, Container am Parkplatz.', 'Beutel gut zuknoten. Keinen Müll und keine Lebensmittel draußen stehen lassen.'],
+          no: ['Avfall sorteres i tre poser.', 'Glass og metall: leveres oppe ved parkeringsplassen.', 'Papir, papp og ren plast: blå container ved parkeringsplassen.', 'Restavfall: i den tredje posen, container ved parkeringsplassen.', 'Knyt posene godt. Ikke la avfall eller mat stå ute.'],
+          en: ['Waste is sorted into three bags.', 'Glass and metal: drop off at the top of the car park.', 'Paper, cardboard and clean plastic: blue container at the car park.', 'Residual waste: in the third bag, container at the car park.', 'Tie the bags well. Do not leave waste or food outside.'] },
+        { k: 'h', de: 'Parken', no: 'Parkering', en: 'Parking' },
+        { k: 'p',
+          de: 'Parken Sie nur auf dem großen Parkplatz rechts auf dem Weg zum Meer, bei der Müllstation – nicht bei der Häuserreihe und nicht auf dem Kai.',
+          no: 'Parker kun på den store parkeringsplassen til høyre på vei ned mot sjøen, ved avfallsstasjonen – ikke ved husrekken og ikke på kaien.',
+          en: 'Park only in the large car park on the right on the way down to the sea, by the waste station – not by the row of houses and not on the quay.' },
+        { k: 'h', de: 'Einkaufen', no: 'Butikker', en: 'Shops' },
+        { k: 'list',
+          de: ['Bunnpris Bøvågen (auch Benzin 98): Mo–Fr 08–20, Sa 08–18, So geschlossen.', 'COOP Manger (gute Auswahl an Angelausrüstung): Mo–Fr 07–23, Sa 08–21, So geschlossen.', 'REMA 1000 Manger: Mo–Fr 07–23, Sa 08–21, So geschlossen.'],
+          no: ['Bunnpris Bøvågen (også bensin 98): man–fre 08–20, lør 08–18, søn stengt.', 'COOP Manger (godt utvalg av fiskeutstyr): man–fre 07–23, lør 08–21, søn stengt.', 'REMA 1000 Manger: man–fre 07–23, lør 08–21, søn stengt.'],
+          en: ['Bunnpris Bøvågen (also 98 petrol): Mon–Fri 08–20, Sat 08–18, Sun closed.', 'COOP Manger (good range of fishing gear): Mon–Fri 07–23, Sat 08–21, Sun closed.', 'REMA 1000 Manger: Mon–Fri 07–23, Sat 08–21, Sun closed.'] }
+      ] },
+
+      { id: 'boot', t: { de: 'Boot: Regeln & Sicherheit', no: 'Båt: regler og sikkerhet', en: 'Boat: rules & safety' }, s: { de: 'Boot', no: 'Båt', en: 'Boat' }, blocks: [
+        { k: 'p',
+          de: 'Unsere Boote liegen am nächstgelegenen Steg rechts, auf den ersten drei Plätzen (markiert mit 1, 2 und 3).',
+          no: 'Båtene våre ligger på nærmeste brygge til høyre, på de tre første plassene (merket 1, 2 og 3).',
+          en: 'Our boats are at the nearest pontoon on the right, in the first three berths (marked 1, 2 and 3).' },
+        { k: 'h', de: 'Wetter & Wind', no: 'Vær og vind', en: 'Weather & wind' },
+        { k: 'list',
+          de: ['Respekt vor dem Meer! Nach Einbruch der Dunkelheit ist das Fahren nicht gestattet.', 'Vorhersagen für den Fjord liegen oft 3–5 m/s zu niedrig. Über 10–12 m/s: sehr vorsichtig sein. Über 12–14 m/s: nicht mit dem Kleinboot hinausfahren.', 'Achten Sie auf die Windrichtung und darauf, wie schnell Sie bei Motorausfall an Land treiben.', 'Im Frühling und Frühsommer kann plötzlich dichter Meeresnebel aufkommen.', 'Auch bei ruhigem Wetter können Dünung und Strömungen gefährlich sein. Bei Anlagen, Fischfarmen und Häfen gilt höchstens 5 Knoten.'],
+          no: ['Vis respekt for sjøen! Det er ikke tillatt å være på sjøen etter mørkets frembrudd.', 'Værvarselet for fjorden viser ofte 3–5 m/s for lite. Over 10–12 m/s: vær svært forsiktig. Over 12–14 m/s: ikke dra ut med småbåt.', 'Følg med på vindretningen og hvor fort dere driver mot land om motoren stopper.', 'Om våren og forsommeren kan det plutselig komme tett havtåke.', 'Også i rolig vær kan dønninger og strøm være farlige. Ved anlegg, oppdrett og havner gjelder maks 5 knop.'],
+          en: ['Respect the sea! Being on the water after dark is not allowed.', 'Forecasts for the fjord are often 3–5 m/s too low. Above 10–12 m/s: be very careful. Above 12–14 m/s: do not go out in a small boat.', 'Watch the wind direction and how quickly you would drift ashore if the engine fails.', 'In spring and early summer, dense sea fog can form suddenly.', 'Even in calm weather, swell and currents can be dangerous. Near facilities, fish farms and harbours the limit is 5 knots.'] },
+        { k: 'h', de: 'Sicherheit', no: 'Sikkerhet', en: 'Safety' },
+        { k: 'list',
+          de: ['Rettungsweste tragen: In Booten bis 8 m ist das für alle an Bord gesetzlich vorgeschrieben.', 'Während der Fahrt nicht im Boot stehen.', 'Kein Bootfahren unter Einfluss von Alkohol oder Drogen.', 'Links von der Bucht liegt eine Lachsfarm: beim Angeln mindestens 100 m Abstand, bei jeder Vorbeifahrt mindestens 20 m.', 'Speichern Sie unsere Nummern und die 120 (Seenot) im Handy.'],
+          no: ['Bruk redningsvest: I båter opp til 8 meter er det lovpålagt for alle om bord.', 'Ikke stå i båten mens den er i fart.', 'Ingen båtkjøring i påvirket tilstand.', 'Til venstre for bukta ligger et lakseoppdrett: minst 100 m avstand ved fiske, minst 20 m ved all ferdsel.', 'Lagre numrene våre og 120 (nød på sjøen) på mobilen.'],
+          en: ['Wear a life jacket: in boats up to 8 m this is required by law for everyone on board.', 'Do not stand in the boat while it is moving.', 'No boating under the influence of alcohol or drugs.', 'There is a salmon farm to the left of the bay: keep at least 100 m away when fishing and at least 20 m when passing.', 'Save our numbers and 120 (distress at sea) in your phone.'] },
+        { k: 'h', de: 'Benzin & Pflege', no: 'Bensin og stell', en: 'Fuel & care' },
+        { k: 'list',
+          de: ['Der feste Tank ist bei Ankunft voll und muss bei Abreise wieder voll sein.', 'Nur Super 98 Oktan, kein Öl beimischen. Erhältlich bei Bunnpris Bøvågen – nutzen Sie dafür den tragbaren Reservetank.', 'Selbstlenzend: Stehen alle hinten im Boot, kann Wasser hereinkommen. Es läuft bei Vorwärtsfahrt wieder ab.', 'Beim Verlassen des Bootes: Propeller aus dem Wasser heben, Batterie-Hauptschalter aus, Schlüssel und Kartenplotter mitnehmen.', 'Boot nach der Mietzeit gereinigt zurückgeben. Blutige Westen sauber schrubben und auf der Terrasse trocknen.', 'Unsicher bei der Bedienung? Fragen Sie uns!'],
+          no: ['Den faste tanken er full ved ankomst og skal være full ved avreise.', 'Kun bensin super 98 oktan, ikke bland inn olje. Kjøpes hos Bunnpris Bøvågen – bruk reservetanken til å frakte bensin.', 'Selvlensende: Står alle bak i båten, kan det komme inn sjø. Vannet renner ut igjen når båten går framover.', 'Når dere forlater båten: Løft propellen opp av vannet, slå av hovedstrømmen, ta med nøkkel og kartplotter.', 'Båten leveres rengjort etter leieperioden. Blodige vester skrubbes rene og henges til tørk på terrassen.', 'Usikker på bruken? Spør oss!'],
+          en: ['The fixed tank is full on arrival and must be full again on departure.', 'Super 98 octane only, do not add oil. Available at Bunnpris Bøvågen – use the portable spare tank to fetch it.', 'Self-bailing: if everyone stands at the back, water can come in. It drains out again when the boat moves forward.', 'When leaving the boat: tilt the propeller out of the water, switch off the main battery switch, take the key and chart plotter with you.', 'Return the boat clean after the rental. Scrub blood off life jackets and hang them to dry on the terrace.', 'Unsure how something works? Ask us!'] }
+      ] },
+
+      { id: 'checkboot', t: { de: 'Boot-Checklisten', no: 'Sjekklister for båten', en: 'Boat checklists' }, s: { de: 'Boot-Check', no: 'Båtsjekk', en: 'Boat check' }, blocks: [
+        { k: 'h', de: 'Vor der Abfahrt', no: 'Før avgang', en: 'Before departure' },
+        { k: 'check',
+          de: ['Wetter, Wind, Kleidung und Westen kontrollieren', 'Benzinmenge kontrollieren', 'Benzin pumpen: fünf Pumpstöße, der Pfeil zeigt nach oben', 'Belüftungsventil am Tank ist offen', 'Strom einschalten', 'Motor absenken – Propeller ins Wasser', 'Schalthebel steht auf Neutral', 'Schlüssel drehen, Motor starten', 'Kartenplotter einschalten und üben, wie Sie Ihre Position ablesen', 'Keine Seile ums Boot – dann Gang einlegen und ablegen'],
+          no: ['Kontroller vær, vind, klær og vester', 'Kontroller bensinmengde', 'Pump bensin: fem pump, pilen skal peke opp', 'Lufteventilen på tanken er åpen', 'Skru på strømmen', 'Tilt motoren ned – propellen i sjøen', 'Girspaken står i nøytral', 'Vri om nøkkelen, start motoren', 'Slå på kartplotteren og øv på å lese av posisjonen', 'Ingen tau rundt båten – koble så inn giret og kjør fra kaien'],
+          en: ['Check weather, wind, clothing and life jackets', 'Check the fuel level', 'Prime the fuel: five pumps, the arrow points up', 'The vent valve on the tank is open', 'Switch on the power', 'Tilt the engine down – propeller in the water', 'Gear lever in neutral', 'Turn the key, start the engine', 'Switch on the chart plotter and practise reading your position', 'No ropes around the boat – then engage gear and leave the quay'] },
+        { k: 'links', items: [{ href: 'https://www.yr.no/en', de: 'Wetter: yr.no', no: 'Vær: yr.no', en: 'Weather: yr.no' }, { href: 'https://www.windy.com', de: 'Wind: windy.com', no: 'Vind: windy.com', en: 'Wind: windy.com' }] },
+        { k: 'h', de: 'Ankunft im Hafen', no: 'Ved ankomst havnen', en: 'Arriving in the harbour' },
+        { k: 'check',
+          de: ['Windrichtung beurteilen', 'Crew ist bereit zum Festmachen und hält sich fest', 'Gang auf Neutral', 'Zuerst achtern (hinten) festmachen', 'Dann vorne festmachen', 'Ausrüstung und Fang ausladen', 'Boot waschen', 'Motor ausschalten', 'Propeller aus dem Wasser heben', 'Hauptstrom ausschalten', 'Ventil der automatischen Lenzpumpe ist offen', 'Benzin prüfen und bei Bedarf nachfüllen (98 Oktan)'],
+          no: ['Vurder vindretningen', 'Mannskapet er klart til fortøyning og holder seg fast', 'Giret i nøytral', 'Fortøy akter først', 'Fortøy så forut', 'Loss utstyr og fangst', 'Vask båten', 'Slå av motoren', 'Løft propellen opp av vannet', 'Slå av hovedstrømmen', 'Ventilen til automatisk lensing er åpen', 'Sjekk bensinen og fyll på ved behov (98 oktan)'],
+          en: ['Assess the wind direction', 'Crew ready to moor and holding on', 'Gear in neutral', 'Moor the stern first', 'Then moor the bow', 'Unload gear and catch', 'Wash the boat', 'Switch off the engine', 'Tilt the propeller out of the water', 'Switch off the main power', 'The valve for the automatic bilge pump is open', 'Check the fuel and top up if needed (98 octane)'] },
+        { k: 'h', de: 'Salzwasser-Spülschlauch', no: 'Saltvanns-spyleslange', en: 'Saltwater wash hose' },
+        { k: 'steps',
+          de: ['Schlauch anschließen – Vorsicht, alle Verbindungen sind aus Kunststoff.', 'Salzwasserventil öffnen.', 'Pumpe einschalten: rechter Knopf am Steuer.', 'Danach in umgekehrter Reihenfolge: ausschalten, Ventil schließen, Schlauch abkoppeln.'],
+          no: ['Koble til slangen – forsiktig, alle koblinger er av plast.', 'Åpne ventilen til saltvann.', 'Slå på pumpen: høyre knapp ved roret.', 'Etterpå i motsatt rekkefølge: slå av, lukk ventilen, koble fra slangen.'],
+          en: ['Connect the hose – careful, all couplings are plastic.', 'Open the saltwater valve.', 'Switch on the pump: right-hand button at the helm.', 'Afterwards, in reverse order: switch off, close the valve, disconnect the hose.'] }
+      ] },
+
+      { id: 'notsee', t: { de: 'Notfall auf See', no: 'Nød på sjøen', en: 'Emergency at sea' }, s: { de: 'Notfall auf See', no: 'Nød på sjøen', en: 'At-sea emergency' }, blocks: [
+        { k: 'h', de: 'Wenn der Motor stoppt', no: 'Hvis motoren stopper', en: 'If the engine stops' },
+        { k: 'steps',
+          de: ['Anker und Seil bereithalten.', 'Nachbarboote benachrichtigen.', 'Redningsselskapet anrufen – Hilfe auf See: +47 915 02 016, Mitgliedsnummer 1286377.', 'Uns anrufen (Nummern oben).'],
+          no: ['Klargjør anker og tau.', 'Varsle nabobåter.', 'Ring Redningsselskapet – assistanse på sjøen: +47 915 02 016, medlemsnummer 1286377.', 'Ring oss (numrene øverst).'],
+          en: ['Get the anchor and rope ready.', 'Alert nearby boats.', 'Call Redningsselskapet – assistance at sea: +47 915 02 016, membership number 1286377.', 'Call us (numbers at the top).'] },
+        { k: 'h', de: 'In Seenot', no: 'I nød med småbåt', en: 'In distress' },
+        { k: 'steps',
+          de: ['Ruhe bewahren – Panik macht die Lage gefährlicher.', 'Alle legen Rettungswesten an und bleiben zusammen im Boot.', '120 anrufen (Küstenfunk, direkt verbunden mit der Rettungsleitstelle) – sonst 112 oder 113. Mit UKW-Funk: Kanal 16, MAYDAY bei Lebensgefahr.', 'Angeben: wo Sie sind (GPS, Kartenplotter, Landmarken), was passiert ist und wie viele Personen an Bord sind.', 'Beim Boot bleiben – ein Boot ist viel leichter zu finden als Menschen im Wasser.'],
+          no: ['Behold roen – panikk gjør situasjonen farligere.', 'Alle tar på redningsvest og holder seg samlet i båten.', 'Ring 120 (Kystradioen, direkte kontakt med Hovedredningssentralen) – eventuelt 112 eller 113. Har dere VHF: kanal 16, MAYDAY ved livsfare.', 'Oppgi hvor dere er (GPS, kartplotter, landemerker), hva som har skjedd og antall personer.', 'Bli ved båten – en båt er mye lettere å finne enn personer i vannet.'],
+          en: ['Stay calm – panic makes the situation more dangerous.', 'Everyone puts on a life jacket and stays together in the boat.', 'Call 120 (Coastal Radio, directly connected to the rescue centre) – or 112 or 113. With VHF: channel 16, MAYDAY if lives are at risk.', 'Say where you are (GPS, chart plotter, landmarks), what happened and how many people are on board.', 'Stay with the boat – a boat is far easier to find than people in the water.'] }
+      ] },
+
+      { id: 'angeln', t: { de: 'Angeln & FishReg', no: 'Fiske og FishReg', en: 'Fishing & FishReg' }, s: { de: 'Angeln', no: 'Fiske', en: 'Fishing' }, blocks: [
+        { k: 'list',
+          de: ['Im Meer ist nur handgehaltenes Gerät erlaubt – keine Netze, Reusen, Fallen oder Langleinen.', 'Nehmen Sie nicht mehr Fisch mit, als Sie verwerten können, und beachten Sie die Mindestmaße.', 'Der Verkauf des Fangs ist verboten.', 'Mindestens 100 m Abstand zu Fischzuchtanlagen (gemessen ab den Festmacherbojen).'],
+          no: ['I sjøen er kun håndholdte redskaper tillatt – ikke garn, ruser, teiner eller line.', 'Ikke ta mer fisk enn dere kan bruke, og følg minstemålene.', 'Salg av fangst er forbudt.', 'Minst 100 m avstand til oppdrettsanlegg (målt fra fortøyningsbøyene).'],
+          en: ['Only hand-held tackle is allowed at sea – no nets, traps, pots or longlines.', 'Do not take more fish than you can use, and observe minimum sizes.', 'Selling your catch is prohibited.', 'Keep at least 100 m from fish farms (measured from the mooring buoys).'] },
+        { k: 'h', de: 'Ausfuhrquote', no: 'Utførselskvote', en: 'Export quota' },
+        { k: 'warn',
+          de: '2026 dürfen Sie höchstens 15 kg Fisch oder Fischprodukte pro Person ausführen, höchstens zweimal pro Jahr. Ab 2027 sind es 10 kg. Kinder unter 12 Jahren haben keine eigene Quote. Voraussetzung ist die tägliche Fangregistrierung bei einem registrierten Tourismusfischereibetrieb – also bei uns über FishReg.',
+          no: 'I 2026 kan dere ta med maks 15 kg fisk eller fiskevarer per person, høyst to ganger i året. Fra 2027 er grensen 10 kg. Barn under 12 år har ingen egen kvote. Det forutsetter daglig fangstrapportering via en registrert turistfiskebedrift – altså hos oss via FishReg.',
+          en: 'In 2026 you may export at most 15 kg of fish or fish products per person, no more than twice a year. From 2027 the limit is 10 kg. Children under 12 have no quota of their own. It requires daily catch reporting through a registered tourist fishing business – that is, with us via FishReg.' },
+        { k: 'h', de: 'So funktioniert FishReg', no: 'Slik bruker du FishReg', en: 'How FishReg works' },
+        { k: 'steps',
+          de: ['Sie erhalten von uns einen Code pro Boot.', 'Gehen Sie auf fishreg.net und melden Sie sich mit dem Code an.', 'Name, Personenzahl sowie An- und Abreisedatum eingeben.', 'Die Daten aller Personen eintragen (Name, Geburtsdatum, Adresse) und sie den Booten zuordnen.', 'Täglich, für jedes Boot: Fang und freigelassene Fische mit Plus und Minus in Stück eintragen – auch Fahrten ohne Fang. Größere Mengen über das Fischsymbol.', 'Am Tag vor der Abreise das Exportdokument herunterladen. Es kann als PDF oder Bild auf dem Handy vorgezeigt und mit allen Mitreisenden geteilt werden.'],
+          no: ['Dere får en kode per båt fra oss.', 'Gå til fishreg.net og logg inn med koden.', 'Legg inn navn, antall personer og ankomst- og avreisedato.', 'Registrer alle personene (navn, fødselsdato, adresse) og fordel dem på båtene.', 'Daglig, for hver båt: Legg inn fangst og gjenutsatt fisk med pluss og minus i antall stykk – også turer uten fangst. Større mengder via fiskebildet.', 'Dagen før avreise laster dere ned eksportdokumentet. Det kan vises som PDF eller bilde på mobilen og deles med hele reisefølget.'],
+          en: ['You get a code from us for each boat.', 'Go to fishreg.net and log in with the code.', 'Enter your name, number of people and arrival and departure dates.', 'Enter everyone’s details (name, date of birth, address) and assign them to the boats.', 'Every day, for each boat: enter fish kept and released with plus and minus, counted in pieces – also trips without a catch. Larger amounts via the fish icon.', 'The day before departure, download the export document. It can be shown as a PDF or image on your phone and shared with everyone in your group.'] },
+        { k: 'links', items: [{ href: 'https://www.fishreg.net/login', de: 'Fang registrieren: fishreg.net', no: 'Registrer fangst: fishreg.net', en: 'Register catch: fishreg.net' }, { href: 'https://www.fiskeridir.no/english/sea-angling-in-norway/regulations/meeresangeln-in-norwegen', de: 'Regeln (Fischereidirektorat)', no: 'Regler (Fiskeridirektoratet)', en: 'Rules (Directorate of Fisheries)' }] },
+        { k: 'h', de: 'Schlachtraum & Fischabfälle', no: 'Sløyerom og fiskeavfall', en: 'Gutting room & fish waste' },
+        { k: 'list',
+          de: ['Fisch im Schlachtraum (Sløyerom) am Hafen ausnehmen und den Raum nach jeder Nutzung gründlich reinigen.', 'Fischabfälle nie im Hafen, am Kai, im Müll, in der Hütte oder im Schlachtraum lassen.', 'Abfälle mit dem Boot hinausfahren (mindestens 5 Minuten) und außerhalb der zwei Inselchen ins Meer werfen – siehe Karte.'],
+          no: ['Sløy fisken i sløyerommet i havnen, og vask rommet grundig etter hver bruk.', 'Fiskeavfall skal aldri ligge i havnen, på kaien, i søpla, i hytta eller i sløyerommet.', 'Kjør avfallet ut med båten (minst 5 minutter) og kast det i sjøen utenfor de to holmene – se kart.'],
+          en: ['Gut fish in the gutting room (sløyerom) at the harbour and clean it thoroughly after each use.', 'Never leave fish waste in the harbour, on the quay, in the bins, in the cabin or in the gutting room.', 'Take the waste out by boat (at least 5 minutes) and throw it into the sea beyond the two islets – see map.'] },
+        { k: 'img', src: '/media/78b82d9cc343af0309191c2a8dcb0131.png', alt: { de: 'Seekarte: Fischabfälle hier (roter Kreis) ins Meer werfen.', no: 'Sjøkart: Kast fiskeavfall her (rød sirkel).', en: 'Chart: dispose of fish waste here (red circle).' } },
+        { k: 'img', src: '/media/3a26dac5710dec81a93a6c1341daf10b.jpg', alt: { de: 'Der Schlachtraum am Hafen.', no: 'Sløyerommet i havnen.', en: 'The gutting room at the harbour.' } }
+      ] },
+
+      { id: 'plotter', t: { de: 'Kartenplotter & Echolot', no: 'Kartplotter og ekkolodd', en: 'Chart plotter & sonar' }, s: { de: 'Echolot', no: 'Ekkolodd', en: 'Sonar' }, blocks: [
+        { k: 'p', de: 'Garmin Echomap 92SV UHD2 – Kartenplotter mit integriertem Echolot, bedient über Touchscreen und Tasten.', no: 'Garmin Echomap 92SV UHD2 – kartplotter med integrert ekkolodd, styres med berøringsskjerm og knapper.', en: 'Garmin Echomap 92SV UHD2 – chart plotter with built-in sonar, operated by touchscreen and buttons.' },
+        { k: 'h', de: 'Grundlagen', no: 'Grunnleggende', en: 'Basics' },
+        { k: 'list',
+          de: ['Einschalten: Ein/Aus-Taste gedrückt halten.', 'Die Home-Taste bringt Sie immer zum Startbildschirm (Karte, Echolot, Kombinationen).', 'Tipp: Split-Screen mit Karte und Echolot gleichzeitig.'],
+          no: ['Slå på: Hold inne av/på-knappen.', 'Hjem-knappen tar deg alltid til startskjermen (kart, ekkolodd, kombinasjoner).', 'Tips: Delt skjerm med kart og ekkolodd samtidig.'],
+          en: ['Switch on: hold the power button.', 'The Home button always takes you back to the start screen (chart, sonar, combinations).', 'Tip: split screen with chart and sonar at the same time.'] },
+        { k: 'h', de: 'Karten', no: 'Kart', en: 'Charts' },
+        { k: 'list',
+          de: ['Navigationskarte beim Fahren (Bojen, Gefahrenstellen, Routen).', 'Angelkarte zum Fischen – detailliertere Tiefenlinien.', 'Zoomen mit zwei Fingern, Karte mit einem Finger verschieben.', 'Wegpunkt: Stelle antippen → Markieren. Navigieren: Punkt antippen → Navigieren zu.', 'Die Karte ist nur ein Hilfsmittel – achten Sie immer auf sichtbare Hindernisse.'],
+          no: ['Navigasjonskart når du kjører (bøyer, farer, ruter).', 'Fiskekart når du fisker – mer detaljerte dybdekonturer.', 'Zoom med to fingre, flytt kartet med én finger.', 'Veipunkt: trykk på stedet → Marker. Navigere: trykk på punktet → Gå til.', 'Kartet er et hjelpemiddel – se alltid etter hindringer.'],
+          en: ['Navigation chart while driving (buoys, hazards, routes).', 'Fishing chart for fishing – more detailed depth contours.', 'Zoom with two fingers, move the chart with one finger.', 'Waypoint: tap the spot → Mark. Navigate: tap the point → Navigate to.', 'The chart is only an aid – always watch for visible obstacles.'] },
+        { k: 'h', de: 'Echolot & Frequenz', no: 'Ekkolodd og frekvens', en: 'Sonar & frequency' },
+        { k: 'list',
+          de: ['0–30 m: hohe Frequenz (200 kHz / ClearVü) – klare Fischsicheln.', '30–100 m: mittlere Frequenz (83–200 kHz).', 'Über 100 m: niedrige Frequenz (50–83 kHz).', 'Frequenz ändern: Echolot → Menü → Frequenz.', 'Ansichten: 2D (klassisch), ClearVü (direkt unter dem Boot), SideVü (zu den Seiten).', 'Range auf Auto oder etwas tiefer als der Boden. Gain zu niedrig = keine Fische, zu hoch = Rauschen.', 'Harter Boden = kräftige Farbe (rot/gelb), weicher Boden = schwächere Farbe. Fische erscheinen als Sicheln oder Punkte.', 'Gute Stellen als Wegpunkt speichern. Petri Heil!'],
+          no: ['0–30 m: høy frekvens (200 kHz / ClearVü) – tydelige fiskebuer.', '30–100 m: middels frekvens (83–200 kHz).', 'Over 100 m: lav frekvens (50–83 kHz).', 'Bytt frekvens: Ekkolodd → Meny → Frekvens.', 'Visninger: 2D (klassisk), ClearVü (rett under båten), SideVü (til sidene).', 'Range på Auto eller litt dypere enn bunnen. Gain for lav = mister fisk, for høy = mye støy.', 'Hard bunn = sterk farge (rød/gul), myk bunn = svakere farge. Fisk vises som buer eller prikker.', 'Lagre gode plasser som veipunkt. Skitt fiske!'],
+          en: ['0–30 m: high frequency (200 kHz / ClearVü) – clear fish arches.', '30–100 m: medium frequency (83–200 kHz).', 'Over 100 m: low frequency (50–83 kHz).', 'Change frequency: Sonar → Menu → Frequency.', 'Views: 2D (traditional), ClearVü (straight below the boat), SideVü (to the sides).', 'Range on Auto or slightly deeper than the bottom. Gain too low = no fish, too high = noise.', 'Hard bottom = strong colour (red/yellow), soft bottom = weaker colour. Fish appear as arches or dots.', 'Save good spots as waypoints. Tight lines!'] }
+      ] },
+
+      { id: 'miete', t: { de: 'Bootsmiete & Kaution', no: 'Båtleie og depositum', en: 'Boat rental & deposit' }, s: { de: 'Kaution', no: 'Depositum', en: 'Deposit' }, blocks: [
+        { k: 'p',
+          de: 'Bei der Übergabe unterschreiben wir gemeinsam die Übergabevereinbarung und den Bootsmietvertrag. Das Wichtigste vorab:',
+          no: 'Ved overleveringen signerer vi sammen overleveringsavtalen og leiekontrakten for båten. Det viktigste på forhånd:',
+          en: 'At handover we sign the handover agreement and the boat rental contract together. The key points in advance:' },
+        { k: 'list',
+          de: ['Boote: Øien 530 / Øien 620 mit Yamaha 50 PS, 60 PS oder Honda 60 PS.', 'Kaution: 500 Euro, zu hinterlegen, bevor das Boot genutzt wird. Rückzahlung ohne Abzüge nach ordnungsgemäßer Rückgabe.', 'Wer am oder nach dem 01.01.1980 geboren ist, braucht für Boote mit mehr als 25 PS oder über 8 m einen Bootsführerschein.', 'Sie erhalten eine Einweisung in Boot, Echolot und Kartenplotter.', 'Zum Boot gehören Rettungswesten, Ruder, Dollen und Schöpfgefäß.', 'Schäden sofort melden. Reparaturen werden vor der Abreise bezahlt; Leistungen der Versicherung werden Ihnen danach erstattet.', 'Sie haften für Schäden durch Verschulden oder Fahrlässigkeit.', 'Das Boot wird gereinigt und vollgetankt zurückgegeben.'],
+          no: ['Båter: Øien 530 / Øien 620 med Yamaha 50 hk, 60 hk eller Honda 60 hk.', 'Depositum: 500 euro, betales før båten tas i bruk. Tilbakebetales uten fratrekk når båten leveres i orden.', 'Personer født 01.01.1980 eller senere må ha båtførerbevis for båt over 25 hk eller over 8 meter.', 'Dere får en innføring i båten, ekkoloddet og kartplotteren.', 'Til båten hører redningsvester, årer, tollepinner og øsekar.', 'Skader meldes straks. Reparasjoner betales før avreise; eventuell forsikringsdekning godskrives dere etterpå.', 'Dere er ansvarlige for skader som skyldes skyld eller uaktsomhet.', 'Båten leveres rengjort og med full tank.'],
+          en: ['Boats: Øien 530 / Øien 620 with Yamaha 50 hp, 60 hp or Honda 60 hp.', 'Deposit: 500 euros, paid before the boat is used. Refunded in full when the boat is returned in order.', 'Anyone born on or after 1 January 1980 needs a boating licence for boats over 25 hp or over 8 m.', 'You will get an introduction to the boat, sonar and chart plotter.', 'The boat comes with life jackets, oars, rowlocks and a bailer.', 'Report damage immediately. Repairs are paid before departure; any insurance payout is refunded to you afterwards.', 'You are liable for damage caused by fault or negligence.', 'Return the boat clean and with a full tank.'] },
+        { k: 'warn',
+          de: 'Mindestens 100 m Abstand zu Fischzuchtanlagen. Verstöße gelten als schwere Umweltkriminalität und führen zum sofortigen Entzug des Bootes ohne Erstattung, zu Polizeianzeige und hohen Geldstrafen.',
+          no: 'Minst 100 meter avstand til fiskemerder. Brudd regnes som alvorlig miljøkriminalitet og fører til umiddelbar inndragning av båten uten refusjon, politianmeldelse og høye bøter.',
+          en: 'Keep at least 100 m from fish farms. Violations are treated as serious environmental crime and lead to immediate withdrawal of the boat without refund, a police report and heavy fines.' }
+      ] },
+
+      { id: 'abreise', t: { de: 'Abreise-Checkliste', no: 'Sjekkliste for utvask', en: 'Departure checklist' }, s: { de: 'Abreise', no: 'Utvask', en: 'Departure' }, blocks: [
+        { k: 'p',
+          de: 'Vor der Abreise wird das Haus kontrolliert. Haken Sie ab, was erledigt ist – Ihre Häkchen bleiben auf diesem Handy gespeichert.',
+          no: 'Huset kontrolleres før avreise. Huk av det som er gjort – avkrysningene lagres på denne mobilen.',
+          en: 'The house is inspected before departure. Tick off what you have done – your ticks are saved on this phone.' },
+        { k: 'h', de: 'Schlafzimmer', no: 'Soverom', en: 'Bedrooms' },
+        { k: 'check', de: ['Decken und Kissen lüften und ordentlich auf die Betten legen', 'Staub wischen auf Flächen und Möbeln', 'Boden saugen und feucht wischen'], no: ['Luft dyner og puter, og legg dem pent på sengene', 'Tørk støv av flater og møbler', 'Støvsug og vask gulvet'], en: ['Air duvets and pillows and fold them neatly on the beds', 'Dust surfaces and furniture', 'Vacuum and mop the floor'] },
+        { k: 'h', de: 'Wohnzimmer', no: 'Stue', en: 'Living room' },
+        { k: 'check', de: ['Fensterbänke abstauben', 'Esstisch und Stühle abwischen', 'Spinnweben an Wänden und Decke entfernen', 'Lose Teppiche draußen ausschütteln', 'Boden und Fußleisten saugen und feucht wischen', 'Asche aus dem Kamin mit Kehrset entfernen – nicht mit dem Staubsauger!'], no: ['Tørk støv av vinduskarmer', 'Tørk av spisebord og stoler', 'Fjern spindelvev fra vegger og tak', 'Rist løse tepper ute', 'Støvsug og vask gulv og lister', 'Fjern aske fra peisen med kost og brett – ikke med støvsuger!'], en: ['Dust the window sills', 'Wipe the dining table and chairs', 'Remove cobwebs from walls and ceiling', 'Shake out loose rugs outside', 'Vacuum and mop floor and skirting boards', 'Remove ash from the fireplace with brush and pan – not with the vacuum!'] },
+        { k: 'h', de: 'Küche', no: 'Kjøkken', en: 'Kitchen' },
+        { k: 'check', de: ['Alle Flächen abwischen', 'Geschirr spülen und Spülmaschine leeren', 'Geschirr in die Schränke räumen', 'Kühlschrank reinigen', 'Mikrowelle reinigen', 'Krümel aus den Schubladen entfernen', 'Herd und Backofen gründlich reinigen', 'Dunstabzugshaube reinigen', 'Boden und Fußleisten saugen', 'Matten draußen ausschütteln', 'Boden feucht wischen', 'Müll entsorgen'], no: ['Tørk av alle overflater', 'Vask opp og tøm oppvaskmaskinen', 'Sett servise på plass i skapene', 'Rengjør kjøleskapet', 'Rengjør mikrobølgeovnen', 'Fjern smuler fra skuffene', 'Rengjør komfyr og stekeovn grundig', 'Rengjør kjøkkenviften', 'Støvsug gulv og lister', 'Rist matter ute', 'Vask gulvet', 'Kast søppel'], en: ['Wipe all surfaces', 'Wash up and empty the dishwasher', 'Put the dishes back in the cupboards', 'Clean the fridge', 'Clean the microwave', 'Remove crumbs from the drawers', 'Clean the stove and oven thoroughly', 'Clean the cooker hood', 'Vacuum floor and skirting boards', 'Shake out mats outside', 'Mop the floor', 'Take out the rubbish'] },
+        { k: 'h', de: 'Bad / WC', no: 'Bad / toalett', en: 'Bathroom / WC' },
+        { k: 'check', de: ['Toilette innen und außen bis zum Boden reinigen, auch den Sitz', 'Duschwände, Abfluss und Whirlpool gründlich reinigen', 'Waschbecken reinigen und Armaturen trocken wischen'], no: ['Rengjør toalettet inni og utenpå helt ned til gulvet, også setet', 'Rengjør dusjvegger, sluk og boblebad grundig', 'Rengjør vasken og tørk av kranene'], en: ['Clean the toilet inside and out down to the floor, including the seat', 'Clean shower walls, drain and hot tub thoroughly', 'Clean the sink and wipe the taps dry'] },
+        { k: 'h', de: 'Flur & Sonstiges', no: 'Gang og annet', en: 'Hall & other' },
+        { k: 'check', de: ['Flur saugen und Boden wischen', 'Flusensieb des Trockners reinigen'], no: ['Støvsug og vask gulvet i gangen', 'Rengjør lofilteret i tørketrommelen'], en: ['Vacuum and mop the hall floor', 'Clean the dryer lint filter'] },
+        { k: 'h', de: 'Boot & Hafen', no: 'Båt og havn', en: 'Boat & harbour' },
+        { k: 'check', de: ['Boot gewaschen', 'Tank voll (Super 98)', 'Westen sauber und zum Trocknen aufgehängt', 'Schlachtraum gereinigt'], no: ['Båten er vasket', 'Full tank (super 98)', 'Vestene er rene og hengt til tørk', 'Sløyerommet er vasket'], en: ['Boat washed', 'Tank full (super 98)', 'Life jackets clean and hung to dry', 'Gutting room cleaned'] },
+        { k: 'h', de: 'Außenbereich', no: 'Utendørs', en: 'Outside' },
+        { k: 'check', de: ['Gartenmöbel ordentlich aufstellen', 'Grillrost reinigen', 'Keine Zigarettenstummel oder anderen Abfall auf dem Grundstück'], no: ['Sett hagemøblene pent på plass', 'Rengjør grillristen', 'Ingen sigarettstumper eller annet avfall på eiendommen'], en: ['Put the garden furniture back neatly', 'Clean the grill rack', 'No cigarette butts or other litter left on the property'] },
+        { k: 'h', de: 'Zuletzt', no: 'Til slutt', en: 'Finally' },
+        { k: 'check', de: ['Alle Fenster und Türen geschlossen und verriegelt', 'Winter: Heizkörper so einstellen, dass es nicht unter +15 °C wird. Sommer: Heizkörper aus (sofern nicht anders vereinbart)', 'Haustür abschließen und Schlüssel wie vereinbart hinterlegen'], no: ['Alle vinduer og dører er lukket og låst', 'Vinter: Still ovnene slik at det ikke blir under +15 °C. Sommer: Slå av ovnene (om ikke annet er avtalt)', 'Lås hoveddøren og legg fra deg nøkkelen som avtalt'], en: ['All windows and doors closed and locked', 'Winter: set the heaters so it stays above +15 °C. Summer: switch the heaters off (unless agreed otherwise)', 'Lock the front door and leave the key as agreed'] }
+      ] }
+    ];
+
+    var checks = this.state.checks;
+    var openState = this.state.open;
+
+    var sections = S.map(function (s) {
+      var done = 0, total = 0;
+      var blocks = s.blocks.map(function (b, bi) {
+        var out = { isH: b.k === 'h', isP: b.k === 'p', isWarn: b.k === 'warn', isList: b.k === 'list', isSteps: b.k === 'steps', isCheck: b.k === 'check', isImg: b.k === 'img', isLinks: b.k === 'links', text: '', items: [], src: '', alt: '' };
+        if (b.k === 'h' || b.k === 'p' || b.k === 'warn') out.text = b[L];
+        if (b.k === 'list' || b.k === 'steps') out.items = b[L].map(function (tx) { return { text: tx }; });
+        if (b.k === 'check') {
+          out.items = b[L].map(function (tx, ii) {
+            var key = s.id + ':' + bi + ':' + ii;
+            var isDone = !!checks[key];
+            total += 1; if (isDone) done += 1;
+            return {
+              text: tx, done: isDone,
+              toggle: function () { self.toggleCheck(key); },
+              rowStyle: 'display: flex; align-items: flex-start; gap: 12px; min-height: 48px; padding: 12px 12px; border-bottom: 1px solid #E1E4E2; cursor: pointer; background: ' + (isDone ? '#EEF3F2' : '#FFFFFF'),
+              textStyle: 'font-size: 16px; line-height: 1.45; color: ' + (isDone ? '#5A6266' : '#15191B') + '; text-decoration: ' + (isDone ? 'line-through' : 'none')
+            };
+          });
+        }
+        if (b.k === 'img') { out.src = b.src; out.alt = b.alt[L]; }
+        if (b.k === 'links') out.items = b.items.map(function (l) { return { href: l.href, text: l[L] }; });
+        return out;
+      });
+      var isOpen = !!openState[s.id];
+      return {
+        id: 'sec-' + s.id, anchor: '#sec-' + s.id, panelId: 'panel-' + s.id,
+        title: s.t[L], short: s.s[L], open: isOpen, expanded: isOpen ? 'true' : 'false',
+        chevron: 'flex: 0 0 auto; transition: transform 0.2s; transform: rotate(' + (isOpen ? '180' : '0') + 'deg)',
+        toggle: function () { self.toggleOpen(s.id); },
+        jump: function () { self.openOnly(s.id); },
+        reset: function () { self.resetSection(s.id); },
+        hasProgress: total > 0, progress: done + ' ' + ui.of + ' ' + total,
+        blocks: blocks
+      };
+    });
+
+    var langs = [['de', 'DE'], ['no', 'NO'], ['en', 'EN']].map(function (p) {
+      var on = p[0] === L;
+      return {
+        label: p[1], pressed: on ? 'true' : 'false',
+        pick: function () { self.setLang(p[0]); },
+        style: 'min-width: 44px; min-height: 40px; padding: 0 10px; cursor: pointer; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; border: 1px solid #FFFFFF; background: ' + (on ? '#FFFFFF' : 'rgba(0,0,0,0.25)') + '; color: ' + (on ? '#15191B' : '#FFFFFF')
+      };
+    });
+
+    var emergency = [
+      { num: '112', label: ui.police, href: 'tel:112' },
+      { num: '113', label: ui.ambulance, href: 'tel:113' },
+      { num: '110', label: ui.fire, href: 'tel:110' },
+      { num: '120', label: ui.sea, href: 'tel:120' }
+    ];
+
+    var contacts = [
+      { name: 'Torgeir Vaular', phone: '+47 936 55 005', href: 'tel:+4793655005' },
+      { name: 'Espen Vaular', phone: '+47 970 68 925', href: 'tel:+4797068925' },
+      { name: 'Kristine Vaular', phone: '+47 918 09 125', href: 'tel:+4791809125' },
+      { name: 'Harald Melingen', phone: '+47 918 52 437', href: 'tel:+4791852437' }
+    ];
+
+    return { markPlace: function () { try { window.localStorage.setItem('bv-sted', 'kvalheim'); } catch (e) {} }, ui: ui, langs: langs, sections: sections, emergency: emergency, contacts: contacts };
+  }
+}
+DCLite.mount(Component, {});
+</script>
+</body>
+</html>

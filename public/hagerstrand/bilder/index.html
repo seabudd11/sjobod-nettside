@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilder fra Hagerstrand – sommerhus på Garnes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2F3F1}
+a{color:#15191B}a:hover{color:#1F3B40}
+html{scroll-behavior:smooth}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="dc-tpl"><x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2F3F1}
+a{color:#15191B}a:hover{color:#1F3B40}
+html{scroll-behavior:smooth}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #15191B; background: #F2F3F1; min-width: 0">
+  <header id="top" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 20px clamp(16px, 4vw, 48px); border-bottom: 1px solid #D5D8D6">
+    <a href="/" style="display: flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; font-family: Jost, sans-serif; font-size: 15px; letter-spacing: 0.16em; text-transform: uppercase">
+      <svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><line x1="22" y1="7" x2="1" y2="7"></line><polyline points="7,1 1,7 7,13"></polyline></svg>
+      <span>{{t.h21}}</span>
+    </a>
+    <a href="/" style="font-family: Jost, sans-serif; font-weight: 400; font-size: 22px; letter-spacing: 0.34em; text-decoration: none">HAGERSTRAND</a>
+<div style="display: flex; align-items: center; gap: 12px"><div role="group" aria-label="Sprache / Språk / Language" style="display: flex; gap: 4px"><sc-for list="{{langs}}" as="l" hint-placeholder-count="3"><button onClick="{{l.pick}}" aria-pressed="{{l.pressed}}" style="{{l.styleLight}}">{{l.label}}</button></sc-for></div>    <a href="/#book" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; background: #1F3B40; color: #FFFFFF; text-decoration: none; font-family: Jost, sans-serif; font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase">{{t.h34}}</a></div>
+  </header>
+  <section style="padding: clamp(56px, 8vw, 112px) clamp(16px, 4vw, 48px) clamp(40px, 6vw, 72px)">
+    <div style="max-width: 1344px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+      <span style="font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #5A6266">{{t.h28}}</span>
+      <h1 style="margin: 0; font-family: Jost, sans-serif; font-weight: 300; font-size: clamp(40px, 5vw, 72px); line-height: 1.05">Hagerstrand</h1>
+      <nav aria-label="{{t.h35}}" style="display: flex; flex-wrap: wrap; gap: 10px">
+        <a href="#huset" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid #C9CECB; border-radius: 999px; color: #15191B; text-decoration: none; font-size: 15px">{{t.h29}}</a>
+        <a href="#sjoen" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid #C9CECB; border-radius: 999px; color: #15191B; text-decoration: none; font-size: 15px">{{t.h32}}</a>
+        <a href="#kajakk" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid #C9CECB; border-radius: 999px; color: #15191B; text-decoration: none; font-size: 15px">{{t.kTitle}}</a>
+        <a href="#badstue" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid #C9CECB; border-radius: 999px; color: #15191B; text-decoration: none; font-size: 15px">{{t.h26}}</a>
+        <a href="#kveld" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid #C9CECB; border-radius: 999px; color: #15191B; text-decoration: none; font-size: 15px">{{t.h25}}</a>
+      </nav>
+    </div>
+  </section>
+  <section id="huset" style="padding: 0 clamp(16px, 4vw, 48px) clamp(64px, 9vw, 120px)">
+    <div style="max-width: 1344px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid #D5D8D6; padding-bottom: 16px">
+        <h2 style="margin: 0; font-family: Jost, sans-serif; font-weight: 300; font-size: clamp(30px, 3vw, 44px)">{{t.h29}}</h2>
+        <span style="font-size: 15px; color: #5A6266">{{t.h19}}</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px">
+        <img src="/media/d681cdfdfa6b46f6c96480e448baf942.jpg" alt="{{t.h6}}" loading="lazy" style="flex: 2 1 520px; min-width: 0; height: 38rem; object-fit: cover; object-position: 50% 35%">
+        <img src="/media/c9f935f30f08a8d36845171a115780a7.jpg" alt="{{t.h10}}" loading="lazy" style="flex: 1 1 300px; min-width: 0; height: 38rem; object-fit: cover; object-position: 50% 62%">
+        <img src="/media/720caa28686dd4921f8ee92f1955461a.jpg" alt="{{t.h2}}" loading="lazy" style="flex: 2 1 520px; min-width: 0; height: 30rem; object-fit: cover; object-position: 50% 50%">
+        <figure style="flex: 1 1 300px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 8px">
+          <video src="/media/878a4764247f96f92ce0a75cf0eb74de.mp4" poster="/media/357ff9f2ecdc0fadbb4081135985be76.jpg" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" aria-label="{{t.h23}}" style="width: 100%; height: 30rem; object-fit: cover; background: #2E3A3D"></video>
+          <figcaption style="font-size: 14px; color: #5A6266">{{t.h27}}</figcaption>
+        </figure>
+        <img src="/media/d8937b32e3e7de3f720b7974bcc044d5.jpg" alt="{{t.h3}}" loading="lazy" style="flex: 1 1 100%; min-width: 0; height: 34rem; object-fit: cover; object-position: 50% 55%">
+        <img src="/media/1ebf6bfe12446f14e9f3cdbc809bfe2f.jpg" alt="{{t.gA2}}" loading="lazy" decoding="async" style="flex: 2 1 520px; min-width: 0; height: 34rem; object-fit: cover; object-position: 40% 55%">
+        <img src="/media/cf68f92ff24abb921adcd930e96e6c6e.jpg" alt="{{t.gA1}}" loading="lazy" decoding="async" style="flex: 1 1 300px; min-width: 0; height: 34rem; object-fit: cover; object-position: 50% 45%">
+      </div>
+    </div>
+  </section>
+  <section id="sjoen" style="padding: 0 clamp(16px, 4vw, 48px) clamp(64px, 9vw, 120px)">
+    <div style="max-width: 1344px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid #D5D8D6; padding-bottom: 16px">
+        <h2 style="margin: 0; font-family: Jost, sans-serif; font-weight: 300; font-size: clamp(30px, 3vw, 44px)">{{t.h32}}</h2>
+        <span style="font-size: 15px; color: #5A6266">{{t.h11}}</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px">
+        <img src="/media/f1eda953ddb52c4634bba9b74eb2eece.jpg" alt="{{t.h16}}" loading="lazy" style="flex: 2 1 520px; min-width: 0; height: 36rem; object-fit: cover; object-position: 35% 55%">
+        <img src="/media/2970fd40e1a90d345a8ad11439ec6e02.jpg" alt="{{t.h12}}" loading="lazy" style="flex: 1 1 300px; min-width: 0; height: 36rem; object-fit: cover; object-position: 50% 62%">
+        <img src="/media/16be51d8a4e288cfe2f3e9618b2761b5.jpg" alt="{{t.h13}}" loading="lazy" style="flex: 1 1 100%; min-width: 0; height: 30rem; object-fit: cover; object-position: 50% 60%">
+        <img src="/media/3fd6c410c89f2e475353a3b2cd1e866c.jpg" alt="{{t.h5}}" loading="lazy" style="flex: 2 1 520px; min-width: 0; height: 30rem; object-fit: cover; object-position: 50% 45%">
+        <img src="/media/188c8e79c2451893fdbbf1e5132307cf.jpg" alt="{{t.h7}}" loading="lazy" style="flex: 1 1 300px; min-width: 0; height: 30rem; object-fit: cover; object-position: 50% 50%">
+      </div>
+    </div>
+  </section>
+  <section id="kajakk" style="padding: 0 clamp(16px, 4vw, 48px) clamp(64px, 9vw, 120px)">
+    <div style="max-width: 1344px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid #D5D8D6; padding-bottom: 16px">
+        <h2 style="margin: 0; font-family: Jost, sans-serif; font-weight: 300; font-size: clamp(30px, 3vw, 44px)">{{t.kTitle}}</h2>
+        <span style="font-size: 15px; color: #5A6266">{{t.kSub}}</span>
+      </div>
+      <p style="margin: 0; max-width: 44rem; font-size: 18px; line-height: 1.7; color: #4A5256">{{t.kText}}</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px">
+        <video src="/media/4453b61b5bb66f53710fee446cf95b8f.mp4" poster="/media/5f3fb693d01e2e6af67b3d050caf1556.jpg" preload="metadata" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" aria-label="{{t.kVid1}}" style="flex: 1 1 300px; min-width: 0; height: 40rem; object-fit: cover; background: #2E3A3D"></video>
+        <img src="/media/cbc195790440b9085c5e7d7de0a26682.jpg" alt="{{t.kA3}}" loading="lazy" decoding="async" style="flex: 2 1 520px; min-width: 0; height: 40rem; object-fit: cover; object-position: 50% 55%">
+        <img src="/media/67d0fc5c872cd783b474381daaad0ea0.jpg" alt="{{t.kA4}}" loading="lazy" decoding="async" style="flex: 1 1 100%; min-width: 0; height: 34rem; object-fit: cover; object-position: 50% 74%">
+      </div>
+    </div>
+  </section>
+  <section id="badstue" style="padding: 0 clamp(16px, 4vw, 48px) clamp(64px, 9vw, 120px)">
+    <div style="max-width: 1344px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid #D5D8D6; padding-bottom: 16px">
+        <h2 style="margin: 0; font-family: Jost, sans-serif; font-weight: 300; font-size: clamp(30px, 3vw, 44px)">{{t.h26}}</h2>
+        <span style="font-size: 15px; color: #5A6266">{{t.h18}}</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px">
+        <img src="/media/49339d45796e2ca0e3b4847558f1b65d.jpg" alt="{{t.h8}}" loading="lazy" style="flex: 2 1 520px; min-width: 0; height: 34rem; object-fit: cover; object-position: 30% 55%">
+        <img src="/media/d93e7914ed9c92a0947b8cf35ddda3f0.jpg" alt="{{t.h24}}" loading="lazy" style="flex: 1 1 260px; min-width: 0; height: 34rem; object-fit: cover; object-position: 50% 45%">
+        <img src="/media/45ca4d54cd178c4039ddb413d346af34.jpg" alt="{{t.h17}}" loading="lazy" style="flex: 1 1 260px; min-width: 0; height: 34rem; object-fit: cover; object-position: 60% 50%">
+        <img src="/media/54f2b7eff344192eb8d2b9c96ccfb523.jpg" alt="{{t.bA2}}" loading="lazy" decoding="async" style="flex: 1 1 100%; min-width: 0; height: 32rem; object-fit: cover; object-position: 50% 50%">
+      </div>
+    </div>
+  </section>
+  <section id="kveld" style="padding: 0 clamp(16px, 4vw, 48px) clamp(64px, 9vw, 120px)">
+    <div style="max-width: 1344px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid #D5D8D6; padding-bottom: 16px">
+        <h2 style="margin: 0; font-family: Jost, sans-serif; font-weight: 300; font-size: clamp(30px, 3vw, 44px)">{{t.h25}}</h2>
+        <span style="font-size: 15px; color: #5A6266">{{t.h22}}</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px">
+        <img src="/media/62a0f55316dfead320861dcd9fa6bea7.jpg" alt="{{t.h1}}" loading="lazy" style="flex: 2 1 520px; min-width: 0; height: 36rem; object-fit: cover; object-position: 70% 50%">
+        <img src="/media/3b3952e32f4ab4be1bfb052bae46e11d.jpg" alt="{{t.h9}}" loading="lazy" style="flex: 1 1 300px; min-width: 0; height: 36rem; object-fit: cover; object-position: 50% 45%">
+        <img src="/media/b468693074052a4101099885b3e20c0e.jpg" alt="{{t.h4}}" loading="lazy" style="flex: 1 1 100%; min-width: 0; height: 36rem; object-fit: cover; object-position: 50% 50%">
+      </div>
+    </div>
+  </section>
+  <section style="padding: 0 clamp(16px, 4vw, 48px) clamp(72px, 10vw, 140px)">
+    <div style="max-width: 1344px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px">
+      <a href="/" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; border: 1px solid #15191B; color: #15191B; text-decoration: none; font-family: Jost, sans-serif; font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase">{{t.h21}}</a>
+      <a href="#top" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; color: #15191B; text-decoration: none; font-family: Jost, sans-serif; font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase">{{t.h30}}</a>
+    </div>
+  </section>
+  <footer style="background: #15191B; color: #C9D0CE; padding: 40px clamp(16px, 4vw, 48px)">
+    <div style="max-width: 1344px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
+      <a href="/" style="font-family: Jost, sans-serif; font-size: 20px; letter-spacing: 0.32em; color: #F2F3F1; text-decoration: none">HAGERSTRAND</a>
+      <a href="/" style="color: #C9D0CE; text-decoration: none; font-size: 14px">{{t.h31}}</a>
+    </div>
+  </footer>
+</div>
+</x-dc></template>
+<script src="/js/preact.min.js"></script>
+<script src="/js/dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var lang = null;
+    try { var q = new URLSearchParams(window.location.search).get('lang'); if (q === 'de' || q === 'no' || q === 'en') lang = q; } catch (e) {}
+    if (!lang) { try { var st = window.localStorage.getItem('bv-lang'); if (st === 'de' || st === 'no' || st === 'en') lang = st; } catch (e) {} }
+    if (!lang) {
+      var nav = '';
+      try { nav = (navigator.language || '').toLowerCase(); } catch (e) {}
+      lang = (nav.indexOf('nb') === 0 || nav.indexOf('nn') === 0 || nav.indexOf('no') === 0) ? 'no' : (nav.indexOf('en') === 0 ? 'en' : 'de');
+    }
+    this.state = { lang: lang };
+  }
+  setLang(l) {
+    this.setState({ lang: l });
+    try { window.localStorage.setItem('bv-lang', l); } catch (e) {}
+    try { document.documentElement.lang = (l === 'no' ? 'nb' : l); } catch (e) {}
+  }
+  componentDidMount() {
+    try { document.documentElement.lang = (this.state.lang === 'no' ? 'nb' : this.state.lang); } catch (e) {}
+  }
+  renderVals() {
+    var self = this;
+    var L = this.state.lang;
+    var langs = [['de', 'DE'], ['no', 'NO'], ['en', 'EN']].map(function (p) {
+      var on = p[0] === L;
+      var base = 'min-width: 44px; min-height: 40px; padding: 0 10px; cursor: pointer; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; ';
+      return {
+        label: p[1], pressed: on ? 'true' : 'false',
+        pick: function () { self.setLang(p[0]); },
+        styleDark: base + 'border: 1px solid #FFFFFF; background: ' + (on ? '#FFFFFF' : 'transparent') + '; color: ' + (on ? '#15191B' : '#FFFFFF'),
+        styleLight: base + 'border: 1px solid #15191B; background: ' + (on ? '#15191B' : 'transparent') + '; color: ' + (on ? '#FFFFFF' : '#15191B')
+      };
+    });
+    var T = {
+ "no": {
+  "h1": "Sommerhuset med lys i vinduene en stjerneklar kveld",
+  "h2": "Sommerhuset og naustet sett fra plenen en sommerdag",
+  "h3": "Sommerhuset med glasshage og padlebrett på plenen",
+  "h4": "Sommerhuset i snø en vinterkveld, med fjorden bak",
+  "h5": "Sommerhuset og naustet sett fra sjøen en høstdag",
+  "h6": "Sommerhuset med glasshage og utsikt mot fjorden",
+  "h7": "Regnbue over fjorden, med benk ved sjøkanten",
+  "h8": "Badstuen og båten ved steinkaien i kveldssol",
+  "h9": "Solnedgang over fjorden sett fra brygga",
+  "h10": "Morgenkaffe på steintrappen foran huset",
+  "h11": "Brygge, båtplass og fjorden mot Osterøy",
+  "h12": "Badebrygge med stige i tåkete vintervær",
+  "h13": "Morgentåke over fjorden sett fra plenen",
+  "h14": "Dronefilm over Hagerstrand og fjorden",
+  "h15": "Dronefilm av Hagerstrand og fjorden",
+  "h16": "Båten på fjorden foran sommerhuset",
+  "h17": "Vedovnen i badstuen en vinterkveld",
+  "h18": "Vedfyrt badstue ved sjøkanten",
+  "h19": "Glasshage, plen og taubane",
+  "h20": "Dronefilm over Hagerstrand",
+  "h21": "Tilbake til Hagerstrand",
+  "h22": "Fra midnattslys til snø",
+  "h23": "Film: taubanen i hagen",
+  "h24": "Badstuedøren med koøye",
+  "h25": "Kvelder og årstider",
+  "h26": "Badstue og naust",
+  "h27": "Taubanen i hagen",
+  "h28": "Bilder og film",
+  "h29": "Huset og hagen",
+  "h30": "Til toppen ↑",
+  "h31": "Alle steder",
+  "h32": "Ved sjøen",
+  "h33": "Fra lufta",
+  "h34": "Book",
+  "h35": "Tema",
+  "kTitle": "Kajakk",
+  "kSub": "75 kr per kajakk per dag",
+  "kText": "Fra Hagerstrand har dere nydelige muligheter til å se fjorden fra vannet med de to kajakkene. Begge har ror og et lite oppbevaringsrom, så det er lett å holde kursen og ta med litt niste. Redningsvest følger med.",
+  "kVid1": "Film: kajakk på speilblank fjord",
+  "kVid2": "Film: kajakk i strømmen ved land",
+  "kA1": "Gutt i grønn kajakk på speilblank fjord, med skyer som speiler seg i vannet",
+  "kA2": "Utsikt fra baugen på den gule kajakken mot naustet og den grønne kajakken",
+  "kA3": "Gul og grønn kajakk langs steinkaien foran det røde huset",
+  "kA4": "To kajakker, gul og grønn, ute på fjorden",
+  "kSee": "Se bilder og film →",
+  "bA1": "Badstuen ved sjøkanten i kveldssol, med fjorden som speiler seg i det store vinduet",
+  "bA2": "Inne i badstuen med vedovn og stort vindu ut mot sjøen en vinterdag",
+  "gA1": "Høstgule nyper på svaberget foran sommerhuset en klar oktoberdag",
+  "gA2": "Sommerhuset og naustet i høstsol, sett fra sjøen"
+ },
+ "de": {
+  "h1": "Das Sommerhaus mit Licht in den Fenstern an einem sternklaren Abend",
+  "h2": "Sommerhaus und Bootshaus vom Rasen aus an einem Sommertag",
+  "h3": "Das Sommerhaus mit Wintergarten und Paddelbrett auf dem Rasen",
+  "h4": "Das Sommerhaus im Schnee an einem Winterabend, dahinter der Fjord",
+  "h5": "Sommerhaus und Bootshaus vom Wasser aus an einem Herbsttag",
+  "h6": "Das Sommerhaus mit Wintergarten und Blick auf den Fjord",
+  "h7": "Regenbogen über dem Fjord, mit Bank am Ufer",
+  "h8": "Sauna und Boot am Steinkai in der Abendsonne",
+  "h9": "Sonnenuntergang über dem Fjord, vom Steg aus",
+  "h10": "Morgenkaffee auf der Steintreppe vor dem Haus",
+  "h11": "Steg, Bootsplatz und der Fjord Richtung Osterøy",
+  "h12": "Badesteg mit Leiter bei nebligem Winterwetter",
+  "h13": "Morgennebel über dem Fjord, vom Rasen aus",
+  "h14": "Drohnenfilm über Hagerstrand und dem Fjord",
+  "h15": "Drohnenfilm von Hagerstrand und dem Fjord",
+  "h16": "Das Boot auf dem Fjord vor dem Sommerhaus",
+  "h17": "Der Holzofen der Sauna an einem Winterabend",
+  "h18": "Holzbefeuerte Sauna am Ufer",
+  "h19": "Wintergarten, Rasen und Seilbahn",
+  "h20": "Drohnenfilm über Hagerstrand",
+  "h21": "Zurück zu Hagerstrand",
+  "h22": "Von der Mittsommernacht bis zum Schnee",
+  "h23": "Film: die Seilbahn im Garten",
+  "h24": "Saunatür mit Bullauge",
+  "h25": "Abende und Jahreszeiten",
+  "h26": "Sauna und Bootshaus",
+  "h27": "Die Seilbahn im Garten",
+  "h28": "Bilder und Filme",
+  "h29": "Haus und Garten",
+  "h30": "Nach oben ↑",
+  "h31": "Alle Orte",
+  "h32": "Am Wasser",
+  "h33": "Aus der Luft",
+  "h34": "Buchen",
+  "h35": "Themen",
+  "kTitle": "Kajak",
+  "kSub": "75 NOK pro Kajak und Tag",
+  "kText": "Von Hagerstrand aus können Sie mit den beiden Kajaks den Fjord wunderbar vom Wasser aus erleben. Beide haben ein Steuer und ein kleines Staufach – so bleibt man leicht auf Kurs und kann etwas Proviant mitnehmen. Schwimmwesten sind inklusive.",
+  "kVid1": "Film: Kajak auf dem spiegelglatten Fjord",
+  "kVid2": "Film: Kajak in der Strömung am Ufer",
+  "kA1": "Junge im grünen Kajak auf dem spiegelglatten Fjord, die Wolken spiegeln sich im Wasser",
+  "kA2": "Blick vom Bug des gelben Kajaks auf das Bootshaus und das grüne Kajak",
+  "kA3": "Gelbes und grünes Kajak entlang der Steinmauer vor dem roten Haus",
+  "kA4": "Zwei Kajaks, gelb und grün, draußen auf dem Fjord",
+  "kSee": "Bilder und Film ansehen →",
+  "bA1": "Die Sauna am Ufer in der Abendsonne, der Fjord spiegelt sich im großen Fenster",
+  "bA2": "In der Sauna mit Holzofen und großem Fenster zum Meer an einem Wintertag",
+  "gA1": "Herbstgelbe Heckenrosen auf dem Felsen vor dem Sommerhaus an einem klaren Oktobertag",
+  "gA2": "Das Sommerhaus und das Bootshaus in der Herbstsonne, vom Wasser aus gesehen"
+ },
+ "en": {
+  "h1": "The summer house with lit windows on a starry evening",
+  "h2": "The summer house and boathouse seen from the lawn on a summer day",
+  "h3": "The summer house with conservatory and paddleboard on the lawn",
+  "h4": "The summer house in snow on a winter evening, with the fjord behind",
+  "h5": "The summer house and boathouse seen from the water on an autumn day",
+  "h6": "The summer house with conservatory and fjord view",
+  "h7": "Rainbow over the fjord, with a bench at the water’s edge",
+  "h8": "The sauna and boat by the stone quay in evening sun",
+  "h9": "Sunset over the fjord seen from the jetty",
+  "h10": "Morning coffee on the stone steps in front of the house",
+  "h11": "Jetty, berth and the fjord towards Osterøy",
+  "h12": "Bathing jetty with ladder in misty winter weather",
+  "h13": "Morning mist over the fjord seen from the lawn",
+  "h14": "Drone film over Hagerstrand and the fjord",
+  "h15": "Drone film of Hagerstrand and the fjord",
+  "h16": "The boat on the fjord in front of the summer house",
+  "h17": "The sauna’s wood stove on a winter evening",
+  "h18": "Wood-fired sauna at the water’s edge",
+  "h19": "Conservatory, lawn and zip line",
+  "h20": "Drone film over Hagerstrand",
+  "h21": "Back to Hagerstrand",
+  "h22": "From midsummer light to snow",
+  "h23": "Film: the zip line in the garden",
+  "h24": "Sauna door with porthole",
+  "h25": "Evenings and seasons",
+  "h26": "Sauna and boathouse",
+  "h27": "The zip line in the garden",
+  "h28": "Photos and film",
+  "h29": "The house and garden",
+  "h30": "Back to top ↑",
+  "h31": "All places",
+  "h32": "By the sea",
+  "h33": "From the air",
+  "h34": "Book",
+  "h35": "Themes",
+  "kTitle": "Kayak",
+  "kSub": "NOK 75 per kayak per day",
+  "kText": "From Hagerstrand you have lovely opportunities to see the fjord from the water with the two kayaks. Both have a rudder and a small storage hatch, so it is easy to hold your course and bring a snack along. Life jackets are included.",
+  "kVid1": "Film: kayak on the mirror-calm fjord",
+  "kVid2": "Film: kayak in the current by the shore",
+  "kA1": "Boy in a green kayak on the mirror-calm fjord, with clouds reflected in the water",
+  "kA2": "View from the bow of the yellow kayak towards the boathouse and the green kayak",
+  "kA3": "Yellow and green kayak along the stone quay in front of the red house",
+  "kA4": "Two kayaks, yellow and green, out on the fjord",
+  "kSee": "See photos and film →",
+  "bA1": "The sauna by the water in the evening sun, with the fjord reflected in the large window",
+  "bA2": "Inside the sauna with the wood stove and a large window facing the sea on a winter day",
+  "gA1": "Golden autumn rose bushes on the rock in front of the summer house on a clear October day",
+  "gA2": "The summer house and boathouse in the autumn sun, seen from the water"
+ }
+};
+    return { t: T[L], langs: langs };
+  }
+}
+DCLite.mount(Component, {});
+</script>
+</body>
+</html>
